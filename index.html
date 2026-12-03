@@ -1641,7 +1641,7 @@
                 <span class="stop-time">${stop.time}</span>
                 ${stop.duration ? `<span class="stop-duration">${stop.duration}</span>` : ""}
               </div>
-              <a href="${getMapUrl(stop.mapQuery)}" target="_blank" rel="noopener noreferrer" class="map-btn">
+              <a href="${getMapUrl(stop.mapQuery, stop.placeId)}" target="_blank" rel="noopener noreferrer" class="map-btn">
                 📍 查看地點
               </a>
             </div>
