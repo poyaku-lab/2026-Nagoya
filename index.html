@@ -770,7 +770,7 @@
           name: SANCO_MAIN_NAME,
           mapQuery: SANCO_MAIN_QUERY,
           placeId: SANCO_MAIN_PLACE_ID,
-          note: "位於名古屋車站新幹線口附近，交通便利。"
+          note: "位於名古屋車站新幹線口附近，交通方便。"
         },
         {
           nights: "Day 3 (12/25 - 12/26，共 1 晚)",
@@ -1641,7 +1641,7 @@
                 <span class="stop-time">${stop.time}</span>
                 ${stop.duration ? `<span class="stop-duration">${stop.duration}</span>` : ""}
               </div>
-              <a href="${getMapUrl(stop.mapQuery, stop.placeId)}" target="_blank" rel="noopener noreferrer" class="map-btn">
+              <a href="${stop.name.includes('三交イン') ? 'https://www.google.com/maps/place/Sanco+Inn+Nagoya+Shinkansenguchi/@35.170219,136.879468,19z/' : getMapUrl(stop.mapQuery)}" target="_blank" rel="noopener noreferrer" class="map-btn">
                 📍 查看地點
               </a>
             </div>
