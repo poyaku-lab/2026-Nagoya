@@ -1473,11 +1473,11 @@
     ];
 
     const STORAGE_KEY = "nagoya_2026_checklist_v1";
-    let checklist = JSON.parse(localStorage.getItem(STORAGE_KEY_V2)) || defaultChecklist;
+    let checklist = JSON.parse(localStorage.getItem(STORAGE_KEY)) || defaultChecklist;
     let activeTab = "overview";
 
     function saveChecklist() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(checklist_V2));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(checklist));
     }
 
     function getMapUrl(query) {
