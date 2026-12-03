@@ -1641,7 +1641,7 @@
                 <span class="stop-time">${stop.time}</span>
                 ${stop.duration ? `<span class="stop-duration">${stop.duration}</span>` : ""}
               </div>
-              <a href="${stop.name.includes('三交イン') ? 'https://www.google.com/maps/place/Sanco+Inn+Nagoya+Shinkansenguchi/@35.170219,136.879468,19z/' : getMapUrl(stop.mapQuery)}" target="_blank" rel="noopener noreferrer" class="map-btn">
+              <a href="${getMapUrl(stop.mapQuery, stop.placeId)}" target="_blank" rel="noopener noreferrer" class="map-btn">
                 📍 查看地點
               </a>
             </div>
