@@ -1016,7 +1016,7 @@
               name: "角屋",
               duration: "停留:1小時30分",
               mapQuery: "角屋 犬山",
-              hint: "味噌豬排咖哩",
+              hint: "味噌豬排咖哩！",
               transitToNext: { mode: "步行", duration: "14 分鐘" }
             },
             {
@@ -1775,9 +1775,9 @@
               </a>
             </div>
             <div class="stop-title">${stop.name}</div>
-            ${stop.note ? `<div class="note-box">📌 備註：${stop.note}</div>` : ""}
+            ${stop.hint ? `<div class="subtle-hintnote-box">💡 提醒：${stop.hint}</div>` : ""}
             ${subSpotsHtml}
-            ${stop.hint ? `<span class="subtle-hint">💡 提醒：${stop.hint}</span>` : ""}
+            ${stop.note ? `<span class="note-box">📌 備註：${stop.note}</span>` : ""}
           </div>
           ${transitHtml}
         `;
