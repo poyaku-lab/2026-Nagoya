@@ -1193,13 +1193,21 @@
               time: "17:25",
               name: "高山濃飛巴士中心",
               mapQuery: "高山濃飛バスセンター",
+              subSpots: [
+                { name: "BOSS FOODS MARKET 高山本店(超市)", query: "ボスフーズ マーケット本店" },
+                { name: "星巴克 高山岡本店", query: "スターバックス コーヒー 高山岡本店" }
+            ],
               transitToNext: { mode: "步行", duration: "8 分鐘" }
             },
             {
               time: "17:33",
               name: "糸守",
               mapQuery: "糸守 高山",
-              hint: "晚餐未特定安排，可於高山市區自由覓食。"
+              hint: "晚餐未特定安排，可於高山市區自由覓食。",
+              subSpots: [
+                { name: "Mikado 飛驒牛定食", query: "みかど" },
+                { name: "高山皇室饢屋 印度咖哩", query: "ロイヤルナンハウス高山 花里店" }
+            ],
             }
           ]
         },
@@ -1232,7 +1240,7 @@
               duration: "停留:4小時39分",
               mapQuery: "新穂高ロープウェイ",
               hint: "山頂氣溫極低（常低於 -10°C），需做好防風保暖與防滑鞋具準備。",
-              note: "到櫃台兌換纜車實體卷。",
+              note: "到櫃台憑電子套票兌換纜車實體卷。",
               transitToNext: { mode: "巴士 14:55 - 16:32", duration: "1 小時 37 分鐘" }
             },
             {
@@ -1878,6 +1886,7 @@
             ${stop.hint ? `<div class="subtle-hint">💡 提醒：${stop.hint}</div>` : ""}
             ${stop.note ? `<div class="note-box">📌 備註：${stop.note}</div>` : ""}
             ${stop.ticket ? `<div class="stop-ticket">🎟️ 門票：${stop.ticket}</div>` : ""}
+            ${subSpotsHtml}
           </div>
           ${transitHtml}
         `;
