@@ -476,6 +476,14 @@
       margin-top: 8px;
     }
 
+    .stop-ticket {
+      display: block; 
+      margin-top: 6px; 
+      font-size: 0.84rem; 
+      color: var(--ink); 
+      font-weight: 500;      
+    }
+
     .map-btn {
       display: inline-flex;
       align-items: center;
@@ -995,7 +1003,7 @@
               time: "08:20",
               name: SANCO_MAIN_NAME,
               mapQuery: SANCO_MAIN_QUERY,
-              transitToNext: { mode: "地鐵（含名鐵犬山線）", duration: "45 分鐘", note: "購買「犬山城下町套票」"}
+              transitToNext: { mode: "地鐵（含名鐵犬山線）", duration: "45 分鐘", note: "購買「犬山城下町套票￥1950」"}
             },
             {
               time: "09:05",
@@ -1184,7 +1192,6 @@
             {
               time: "17:25",
               name: "高山濃飛巴士中心",
-              duration: "可先購買：奧飛驒全含套票2日票",
               mapQuery: "高山濃飛バスセンター",
               transitToNext: { mode: "步行", duration: "8 分鐘" }
             },
@@ -1217,7 +1224,7 @@
               name: "高山濃飛巴士中心",
               duration: "停留: 18分鐘",
               mapQuery: "高山濃飛バスセンター",
-              transitToNext: { mode: "巴士 8:40 - 10:16", duration: "1 小時 36 分鐘" }
+              transitToNext: { mode: "巴士 8:40 - 10:16", duration: "1 小時 36 分鐘",note: "使用「奧飛驒全含套票2日票」(已購買)" }
             },
             {
               time: "10:16",
@@ -1225,6 +1232,7 @@
               duration: "停留:4小時39分",
               mapQuery: "新穂高ロープウェイ",
               hint: "山頂氣溫極低（常低於 -10°C），需做好防風保暖與防滑鞋具準備。",
+              note: "到櫃台兌換纜車實體卷。",
               transitToNext: { mode: "巴士 14:55 - 16:32", duration: "1 小時 37 分鐘" }
             },
             {
@@ -1327,6 +1335,7 @@
               name: "飛騨大鐘乳石洞",
               duration: "停留:1小時30分",
               mapQuery: "飛騨大鍾乳洞",
+              ticket: "搭配套票優惠價 ￥900",
               transitToNext: { mode: "步行", duration: "4 分鐘" }
             },
             {
@@ -1334,6 +1343,7 @@
               name: "鍾乳堂",
               duration: "停留:1小時24分",
               mapQuery: "鍾乳堂 Syokudo and Teishoku restaurant",
+              hint: "享用午餐。",
               transitToNext: { mode: "步行", duration: "5 分鐘" }
             },
             {
@@ -1353,8 +1363,7 @@
               time: "13:49",
               name: "鍾乳洞口",
               duration: "停留: 10分鐘",
-              mapQuery: "鍾乳洞口 バス停",
-              hint: "享用午餐。",
+              mapQuery: "鍾乳洞口 バス停",             
               transitToNext: { mode: "巴士 13:59 - 14:31", duration: "33 分鐘" }
             },
             {
@@ -1398,6 +1407,7 @@
               name: "麵家 獅子丸",
               duration: "停留: 1小時",
               mapQuery: "麺家 獅子丸",
+              hint: "營業至 21:00。",
               transitToNext: { mode: "步行", duration: "8 分鐘" }
             },
             {
@@ -1435,6 +1445,7 @@
               name: "名古屋城",
               duration: "停留:1小時30分",
               mapQuery: "名古屋城",
+              ticket: "成人 ￥1000",
               hint: "名古屋城於 12/29-1/1 休館，今日為本年最後一天，建議可以提早到。德川園周一公休。",
               transitToNext: { mode: "步行", duration: "6 分鐘" }
             },
@@ -1723,10 +1734,11 @@
         </button>
       `;
       tripData.days.forEach(d => {
+        const shortWeekday = d.weekday.replace("週", "");
         html += `
           <button class="tab-btn ${activeTab === d.dayNum ? 'active' : ''}" onclick="switchTab(${d.dayNum})">
             <span>Day ${d.dayNum}</span>
-            <small>${d.date.slice(5)}</small>
+            <small>${d.date.slice(5)} (${shortWeekday})</small>
           </button>
         `;
       });
@@ -1864,8 +1876,8 @@
             </div>
             <div class="stop-title">${stop.name}</div>
             ${stop.hint ? `<div class="subtle-hint">💡 提醒：${stop.hint}</div>` : ""}
-            ${subSpotsHtml}
-            ${stop.note ? `<span class="note-box">📌 備註：${stop.note}</span>` : ""}
+            ${stop.note ? `<div class="note-box">📌 備註：${stop.note}</div>` : ""}
+            ${stop.ticket ? `<div class="stop-ticket">🎟️ 門票：${stop.ticket}</div>` : ""}
           </div>
           ${transitHtml}
         `;
