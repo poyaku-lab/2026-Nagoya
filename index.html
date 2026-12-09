@@ -463,7 +463,7 @@
     .stop-duration {
       font-size: 0.78rem;
       background-color: var(--bg-soft-blue);
-      border: 2px solid var(--ink);
+      border: 1.5px solid var(--ink);
       color: var(--ink);
       font-weight: 700;
       padding: 2px 9px;
@@ -485,7 +485,7 @@
       font-weight: 700;
       color: var(--ink);
       background-color: var(--blue);
-      border: 2px solid var(--ink);
+      border: 1.5px solid var(--ink);
       padding: 4px 11px;
       border-radius: var(--radius-pill);
       text-decoration: none;
@@ -500,7 +500,7 @@
       margin-top: 10px;
       padding: 8px 12px;
       background-color: var(--bg-soft-pink);
-      border: 2px solid var(--ink);
+      border: 1.5px solid var(--ink);
       border-radius: var(--radius-md);
       font-size: 0.86rem;
       color: var(--ink);
@@ -560,7 +560,7 @@
       align-items: center;
       gap: 5px;
       background-color: var(--yellow);
-      border: 2px solid var(--ink);
+      border: 1.5px solid var(--ink);
       color: var(--ink);
       font-size: 0.82rem;
       padding: 3px 11px;
@@ -584,7 +584,7 @@
       font-weight: 700;
       color: var(--ink);
       background-color: var(--bg-paper);
-      border: 2px solid var(--ink);
+      border: 1.5px solid var(--ink);
       padding: 3px 11px;
       border-radius: var(--radius-pill);
       text-decoration: none;
@@ -897,7 +897,7 @@
             {
               time: "12:40",
               name: "中部國際機場",
-              duration: "停留: 1小時20分鐘",
+              duration: "停留:1小時20分",
               mapQuery: "中部国際空港駅",
               transitToNext: {
                 mode: "名鐵特急",
@@ -939,7 +939,7 @@
             {
               time: "18:14",
               name: "熱田蓬萊軒 神宮店",
-              duration: "停留: 1小時30分鐘",
+              duration: "停留:1小時30分",
               mapQuery: "あつた蓬莱軒 神宮店",
               transitToNext: {
                 mode: "地鐵",
@@ -982,14 +982,12 @@
             {
               time: "08:20",
               name: SANCO_MAIN_NAME,
-              duration: "出發",
               mapQuery: SANCO_MAIN_QUERY,
               transitToNext: { mode: "地鐵（含名鐵犬山線）", duration: "45 分鐘" }
             },
             {
               time: "09:05",
               name: "木曽川遊歩道",
-              duration: "途經",
               mapQuery: "木曽川遊歩道 犬山",
               transitToNext: { mode: "步行", duration: "16 分鐘" }
             },
@@ -1017,7 +1015,7 @@
             {
               time: "11:41",
               name: "角屋",
-              duration: "停留: 1小時30分鐘",
+              duration: "停留:1小時30分",
               mapQuery: "角屋 犬山",
               transitToNext: { mode: "步行", duration: "14 分鐘" }
             },
@@ -1055,7 +1053,7 @@
               name: "矢場町散策（大須・矢場町自由逛街）",
               duration: "自由活動至 20:00",
               mapQuery: "矢場町駅",
-              note: "8點改至「エディオン久屋広場（久屋広場）」集合",
+              note: "20:00至「エディオン久屋広場（久屋広場）」集合",
               subSpots: [
                 { name: "コンパル 大須本店 (Konparu)", query: "コンパル 大須本店" },
                 { name: "矢場丼 矢場町本店", query: "矢場とん 矢場町本店" },
@@ -1111,7 +1109,7 @@
             {
               time: "07:20",
               name: SANCO_MAIN_NAME,
-              duration: "退房，並寄放行李箱",
+              duration: "退房、寄放行李",
               mapQuery: SANCO_MAIN_QUERY,
               hint: "因需移動至高山，攜帶輕便行李即可。",
               transitToNext: { mode: "步行", duration: "20 分鐘" }
@@ -1146,14 +1144,14 @@
             {
               time: "12:07",
               name: "Tanaka-ya",
-              duration: "停留: 1小時30分鐘",
+              duration: "停留:1小時30分",
               mapQuery: "Tanaka-ya 白川郷",
               transitToNext: { mode: "步行", duration: "4 分鐘" }
             },
             {
               time: "13:41",
               name: "白川鄉合掌村",
-              duration: "停留: 2小時30分鐘",
+              duration: "停留:2小時30分",
               mapQuery: "白川郷合掌造り集落",
               subSpots: [
                 { name: "白川鄉 布丁的家", query: "白川郷 ぷりんの家" },
@@ -1182,7 +1180,6 @@
             {
               time: "17:33",
               name: "糸守",
-              duration: "抵達住宿",
               mapQuery: "糸守 高山",
               hint: "今日晚餐未特定安排，可於高山市區自由覓食。"
             }
@@ -1214,7 +1211,7 @@
             {
               time: "10:16",
               name: "新穗高纜車",
-              duration: "停留: 4小時39分鐘",
+              duration: "停留:4小時39分",
               mapQuery: "新穂高ロープウェイ",
               hint: "山頂氣溫極低（常低於 -10°C），需做好防風保暖與防滑鞋具準備。",
               transitToNext: { mode: "巴士 14:55 - 16:32", duration: "1 小時 37 分鐘" }
@@ -1244,7 +1241,7 @@
             {
               time: "17:58",
               name: "弱尊咖哩",
-              duration: "停留: 1小時30分鐘",
+              duration: "停留:1小時30分",
               mapQuery: "弱尊 高山",
               transitToNext: { mode: "步行", duration: "9 分鐘" }
             },
@@ -1281,7 +1278,7 @@
             {
               time: "07:50",
               name: "宮川朝市",
-              duration: "停留: 1小時25分鐘",
+              duration: "停留:1小時25分",
               mapQuery: "宮川朝市",
               subSpots: [
                 { name: "Takoyaki Sago 章魚燒", query: "たこ焼きさごう" },
@@ -1314,14 +1311,14 @@
             {
               time: "10:32",
               name: "飛騨大鐘乳石洞",
-              duration: "停留: 1小時30分鐘",
+              duration: "停留:1小時30分",
               mapQuery: "飛騨大鍾乳洞",
               transitToNext: { mode: "步行", duration: "4 分鐘" }
             },
             {
               time: "12:06",
               name: "鍾乳堂 用餐",
-              duration: "停留: 1小時24分鐘",
+              duration: "停留:1小時24分",
               mapQuery: "鍾乳堂 飛騨大鍾乳洞",
               transitToNext: { mode: "步行", duration: "5 分鐘" }
             },
@@ -1356,7 +1353,7 @@
             {
               time: "14:46",
               name: "飛驒老街",
-              duration: "停留: 1小時46分鐘",
+              duration: "停留:1小時46分",
               mapQuery: "飛騨高山古い町並",
               transitToNext: { mode: "步行", duration: "13 分鐘" }
             },
@@ -1419,7 +1416,7 @@
             {
               time: "09:18",
               name: "名古屋城",
-              duration: "停留: 1小時30分鐘",
+              duration: "停留:1小時30分",
               mapQuery: "名古屋城",
               hint: "名古屋城於 12/29-1/1 休館，今日為本年最後一天，建議可以提早到。德川園周一公休。",
               transitToNext: { mode: "步行", duration: "6 分鐘" }
@@ -1441,7 +1438,7 @@
             {
               time: "12:44",
               name: "大須商店街",
-              duration: "停留: 1小時30分鐘",
+              duration: "停留:1小時30分",
               mapQuery: "大須商店街",
               transitToNext: { mode: "地鐵", duration: "17 分鐘" }
             },
