@@ -540,6 +540,18 @@
       white-space: nowrap;
     }
 
+    .sub-spot-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .sub-spot-hours {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
     /* 站點間移動方式（輕量呈現，不包大框） */
     .transit-connector {
       padding: 16px 4px 16px 8px;
@@ -925,7 +937,7 @@
               name: "熱田蓬萊軒 神宮店",
               duration: "停留: 15分鐘",
               mapQuery: "あつた蓬莱軒 神宮店",
-              hint: "領號碼牌",
+              hint: "領號碼牌。營業時間： 16:30–20:30。",
               transitToNext: { mode: "步行", duration: "12 分鐘" }
             },
             {
@@ -983,7 +995,7 @@
               time: "08:20",
               name: SANCO_MAIN_NAME,
               mapQuery: SANCO_MAIN_QUERY,
-              transitToNext: { mode: "地鐵（含名鐵犬山線）", duration: "45 分鐘" }
+              transitToNext: { mode: "地鐵（含名鐵犬山線）", duration: "45 分鐘", note: "購買「犬山城下町套票」"}
             },
             {
               time: "09:05",
@@ -1018,33 +1030,31 @@
               duration: "停留:1小時30分",
               mapQuery: "角屋 犬山",
               hint: "味噌豬排咖哩！",
-              transitToNext: { mode: "步行", duration: "14 分鐘" }
+              transitToNext: { mode: "步行", duration: "12 分鐘" }
             },
-            {
-              time: "13:25",
-              name: "犬山ローレライ麦酒",
-              duration: "停留: 30分鐘",
-              mapQuery: "犬山ローレライ麦酒",
-              transitToNext: { mode: "步行", duration: "3 分鐘" }
-            },
-            {
-              time: "13:57",
+                        {
+              time: "13:23",
               name: "犬山城下町",
-              duration: "停留: 1小時",
+              duration: "停留:1小時30分",
               mapQuery: "犬山城下町",
+              subSpots: [
+                { name: "犬山ローレライ麦酒", query: "犬山ローレライ麦酒" },
+                { name: "藍瓶咖啡名古屋榮", query: "ブルーボトルコーヒー 名古屋栄カフェ" },
+                { name: "HOKA 中日大樓店", query: "HOKA 中日ビル" },
+                { name: "無印良品 Maruei Galleria店", query: "無印良品 マルエイガレリア" }
+              ],
               transitToNext: { mode: "步行", duration: "13 分鐘" }
             },
             {
-              time: "15:10",
+              time: "15:06",
               name: "犬山站",
-              duration: "搭車",
               mapQuery: "犬山駅",
               transitToNext: { mode: "地鐵（名鐵犬山線）", duration: "36 分鐘" }
             },
             {
-              time: "15:46",
+              time: "15:42",
               name: "名鐵名古屋",
-              duration: "停留: 30分鐘",
+              duration: "停留: 33分鐘",
               mapQuery: "名鉄名古屋駅",
               note: "17:00前一定要到矢場町車站！",
               transitToNext: { mode: "地鐵", duration: "20 分鐘" }
@@ -1087,7 +1097,6 @@
             {
               time: "21:46",
               name: "風來坊 名駅新幹線口店",
-              duration: "外帶雞翅",
               mapQuery: "風來坊 名駅新幹線口店",
               note: "雞翅外帶回飯店即可",
               transitToNext: { mode: "步行", duration: "約 2 分鐘" }
@@ -1148,6 +1157,7 @@
               name: "Tanaka-ya",
               duration: "停留:1小時30分",
               mapQuery: "Tanaka-ya 白川郷",
+              hint: "享用蕎麥麵。",
               transitToNext: { mode: "步行", duration: "4 分鐘" }
             },
             {
@@ -1183,7 +1193,7 @@
               time: "17:33",
               name: "糸守",
               mapQuery: "糸守 高山",
-              hint: "今日晚餐未特定安排，可於高山市區自由覓食。"
+              hint: "晚餐未特定安排，可於高山市區自由覓食。"
             }
           ]
         },
@@ -1221,7 +1231,6 @@
             {
               time: "16:32",
               name: "高山濃飛巴士中心",
-              duration: "抵達轉乘",
               mapQuery: "高山濃飛バスセンター",
               transitToNext: { mode: "步行", duration: "14 分鐘" }
             },
@@ -1230,7 +1239,7 @@
               name: "舩坂酒造店",
               duration: "停留: 30分鐘",
               mapQuery: "舩坂酒造店",
-              hint: "營業到 18:00",
+              hint: "營業到 18:00。",
               transitToNext: { mode: "步行", duration: "11 分鐘" }
             },
             {
@@ -1238,7 +1247,7 @@
               name: "BEYOND HOTEL Takayama 1st",
               duration: "停留: 30分鐘",
               mapQuery: "BEYOND HOTEL Takayama 1st",
-              hint: "飯店 CHECK IN",
+              hint: "CHECK IN",
               transitToNext: { mode: "步行", duration: "1 分鐘" }
             },
             {
@@ -1286,7 +1295,9 @@
               duration: "停留:1小時25分",
               mapQuery: "宮川朝市",
               subSpots: [
-                { name: "Takoyaki Sago 章魚燒", query: "たこ焼きさごう" },
+                { name: "Takoyaki Sago 章魚燒", query: "たこ焼きさごう", hours: "07:00–11:30"},
+                { name: "小瀬徳魚店 白の命牛乳", query: "小瀬徳魚店", hours: "07:30–12:00" },
+                { name: "宮川朝市コーヒー屋 可頌", query: "宮川朝市コーヒー屋", hours: "08:00–12:00" }
             ],
               transitToNext: { mode: "步行", duration: "13 分鐘" }
             },
@@ -1301,7 +1312,6 @@
             {
               time: "10:08",
               name: "鍾乳洞口",
-              duration: "下車",
               mapQuery: "鍾乳洞口 バス停",
               transitToNext: { mode: "步行", duration: "1 分鐘" }
             },
@@ -1337,7 +1347,6 @@
             {
               time: "13:48",
               name: "飛騨大鍾乳洞案内所",
-              duration: "抵達",
               mapQuery: "飛騨大鍾乳洞",
               transitToNext: { mode: "步行", duration: "1 分鐘" }
             },
@@ -1351,7 +1360,6 @@
             {
               time: "14:32",
               name: "高山濃飛巴士中心",
-              duration: "抵達",
               mapQuery: "高山濃飛バスセンター",
               transitToNext: { mode: "步行", duration: "14 分鐘" }
             },
@@ -1360,6 +1368,11 @@
               name: "飛驒老街",
               duration: "停留:1小時46分",
               mapQuery: "飛騨高山古い町並",
+              subSpots: [
+                { name: "飛驒 特牛 壽司專賣店", query: "こって牛" },
+                { name: "高山布丁亭", query: "高山プリン亭" },
+                { name: "橋本煎餅堂", query: "橋本煎餅堂" }
+              ],
               transitToNext: { mode: "步行", duration: "13 分鐘" }
             },
             {
@@ -1377,7 +1390,6 @@
             {
               time: "19:35",
               name: "名古屋車站",
-              duration: "抵達",
               mapQuery: "名古屋駅",
               transitToNext: { mode: "步行", duration: "10 分鐘" }
             },
@@ -1391,7 +1403,7 @@
             {
               time: "20:53",
               name: SANCO_MAIN_NAME,
-              duration: "辦理入住",
+              duration: "Check in",
               mapQuery: SANCO_MAIN_QUERY
             }
           ]
@@ -1407,7 +1419,6 @@
             {
               time: "07:45",
               name: SANCO_MAIN_NAME,
-              duration: "出發",
               mapQuery: SANCO_MAIN_QUERY,
               transitToNext: { mode: "地鐵", duration: "15 分鐘" }
             },
@@ -1416,6 +1427,7 @@
               name: "Renga-tei",
               duration: "停留: 1小時",
               mapQuery: "カフェ れんが亭 名古屋",
+              hint: "享用名古屋特色早餐：小倉紅豆吐司。",
               transitToNext: { mode: "地鐵", duration: "19 分鐘" }
             },
             {
@@ -1449,7 +1461,7 @@
             },
             {
               time: "14:31",
-              name: "水果蛋糕 HARBS 本店",
+              name: "HARBS 本店",
               duration: "停留: 20分鐘",
               mapQuery: "HARBS 栄本店",
               hint: "內用通常需排隊，建議外帶至公園享用。",
@@ -1801,7 +1813,10 @@
           <div class="sub-spots">
             ${stop.subSpots.map(sub => `
               <div class="sub-spot-item">
-                <span>${sub.name}</span>
+                <div class="sub-spot-info">
+                  <span>${sub.name}</span>
+                  ${sub.hours ? `<small class="sub-spot-hours">🕒 ${sub.hours}</small>` : ""}
+                </div>
                 <a href="${getMapUrl(sub.query)}" target="_blank" rel="noopener noreferrer">📍 地圖</a>
               </div>
             `).join("")}
