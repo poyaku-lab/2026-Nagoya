@@ -919,6 +919,9 @@
               name: "中部國際機場",
               duration: "停留:1小時20分",
               mapQuery: "中部国際空港駅",
+              subSpots: [
+                { name: "Lawson S 波音博物館", query: "ローソン S FLIGHT OF DREAMS店" }
+            ],
               transitToNext: {
                 mode: "名鐵特急",
                 duration: "38 分鐘",
@@ -953,7 +956,7 @@
               name: "熱田神宮",
               duration: "停留: 1小時",
               mapQuery: "熱田神宮",
-              hint: "返回神宮周邊散步等候，可先購入仙貝路上吃。",
+              hint: "周邊散步等候，可先購入仙貝路上吃。",
               subSpots: [
                 { name: "蝦仙貝之里 神宮店", query: "えびせんべいの里 あつたnagAya店", hours: "10:00–18:00" }
               ],
@@ -1156,7 +1159,7 @@
               name: "濃飛高速巴士白川鄉站",
               duration: "停留: 10分鐘",
               mapQuery: "白川郷バスターミナル",
-              hint: "有需要可於巴士總站旁置物櫃寄放大型行李。",
+              hint: "可於巴士總站旁置物櫃寄放大型行李。",
               transitToNext: { mode: "步行", duration: "14 分鐘" }
             },
             {
@@ -1202,7 +1205,7 @@
               name: "高山濃飛巴士中心",
               mapQuery: "高山濃飛バスセンター",
               subSpots: [
-                { name: "BOSS FOODS MARKET 高山本店", query: "ボスフーズ マーケット本店" },
+                { name: "BOSS FOODS MARKET高山本店", query: "ボスフーズ マーケット本店" },
                 { name: "星巴克 高山岡本店", query: "スターバックス コーヒー 高山岡本店" }
             ],
               transitToNext: { mode: "步行", duration: "8 分鐘" }
@@ -1232,7 +1235,7 @@
               name: "糸守",
               duration: "退房出發",
               mapQuery: "糸守 高山",
-              hint: "若有大件行李，可先寄放於高山濃飛巴士中心置物櫃。",
+              hint: "大件行李可先寄放於巴士中心置物櫃。",
               transitToNext: { mode: "步行", duration: "8 分鐘" }
             },
             {
@@ -1240,7 +1243,7 @@
               name: "高山濃飛巴士中心",
               duration: "停留: 18分鐘",
               mapQuery: "高山濃飛バスセンター",
-              transitToNext: { mode: "巴士 8:40 - 10:16", duration: "1 小時 36 分鐘",note: "使用「奧飛驒全含套票2日票」(已購買)" }
+              transitToNext: { mode: "巴士 8:40 - 10:16", duration: "1 小時 36 分鐘",note: "使用「奧飛驒全含套票2日票」(已購買)",type: "pink" }
             },
             {
               time: "10:16",
@@ -1286,7 +1289,7 @@
               name: "中橋公園",
               duration: "停留: 1小時",
               mapQuery: "中橋 高山",
-              hint: "可於此欣賞夜景。",
+              hint: "冬季飛驒高山燈光秀：16:30-21:30。",
               transitToNext: { mode: "步行", duration: "10 分鐘" }
             },
             {
