@@ -6,25 +6,35 @@
   <title>名古屋・白川鄉・高山 7天6夜冬日紀行 (2026/12/23 - 12/29)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-base: #F8F6F1;
-      --bg-card: #FFFFFF;
-      --bg-subtle: #F1EDE4;
-      --bg-accent-soft: #EBF1ED;
-      --text-primary: #2C302E;
-      --text-secondary: #5F6662;
-      --text-muted: #929995;
-      --accent-primary: #4A6B5D;
-      --accent-secondary: #B87D56;
-      --accent-blue: #3B6978;
-      --border-color: #E4DFD5;
-      --shadow-sm: 0 2px 8px rgba(44, 48, 46, 0.04);
-      --shadow-md: 0 6px 20px rgba(44, 48, 46, 0.06);
-      --radius-lg: 16px;
-      --radius-md: 12px;
-      --radius-sm: 8px;
+      --bg-paper: #FFFCF6;
+      --bg-card: #FFFCF6;
+      --bg-soft-pink: #FDECE9;
+      --bg-soft-yellow: #FFF6DC;
+      --bg-soft-blue: #EAF5FA;
+      --ink: #3E3A39;
+      --ink-muted: #6E6562;
+      --pink: #F2A497;
+      --yellow: #F6D27A;
+      --blue: #A8D3E6;
+      --border-w: 3px;
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+      --anim-speed: 1;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      :root {
+        --anim-speed: 0;
+      }
+    }
+
+    body.reduced-motion {
+      --anim-speed: 0;
     }
 
     * {
@@ -34,70 +44,123 @@
     }
 
     body {
-      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg-base);
-      color: var(--text-primary);
+      font-family: 'Huninn', 'Noto Sans TC', sans-serif;
+      background-color: var(--bg-paper);
+      color: var(--ink);
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
-      padding-bottom: 60px;
+      padding-bottom: 68px;
     }
 
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    @keyframes gentleSway {
+      0%, 100% { transform: rotate(-1.5deg); }
+      50% { transform: rotate(1.5deg); }
+    }
+
+    @keyframes trainGlide {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(5px); }
+    }
+
+    .anim-float {
+      animation: calc(3.4s * var(--anim-speed)) ease-in-out infinite gentleFloat;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .anim-sway {
+      animation: calc(4s * var(--anim-speed)) ease-in-out infinite gentleSway;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .anim-glide {
+      animation: calc(3.6s * var(--anim-speed)) ease-in-out infinite trainGlide;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    /* 首頁插圖區 */
     .hero {
-      background: linear-gradient(135deg, #F3EFE6 0%, #E7ECE8 100%);
-      border-bottom: 1px solid var(--border-color);
-      padding: 40px 20px 32px;
+      background-color: var(--bg-paper);
+      border-bottom: var(--border-w) solid var(--ink);
+      padding: 28px 18px 26px;
       text-align: center;
+    }
+
+    .hero-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      background-color: var(--bg-soft-yellow);
+      border: var(--border-w) solid var(--ink);
+      border-radius: var(--radius-xl);
+      padding: 20px 18px 22px;
+    }
+
+    .hero-svg-wrap {
+      max-width: 520px;
+      margin: 0 auto 12px;
+    }
+
+    .hero-svg {
+      width: 100%;
+      height: auto;
+      display: block;
     }
 
     .hero-badge {
       display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 500;
-      letter-spacing: 0.12em;
-      color: var(--accent-primary);
-      background: rgba(74, 107, 93, 0.1);
-      padding: 4px 14px;
-      border-radius: 999px;
-      margin-bottom: 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink);
+      background-color: var(--blue);
+      border: 2px solid var(--ink);
+      padding: 3px 14px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 10px;
     }
 
     .hero h1 {
-      font-family: 'Noto Serif TC', serif;
-      font-size: clamp(1.6rem, 4vw, 2.25rem);
+      font-size: clamp(1.55rem, 4.5vw, 2.15rem);
       font-weight: 700;
-      color: var(--text-primary);
-      letter-spacing: 0.04em;
-      margin-bottom: 8px;
+      color: var(--ink);
+      margin-bottom: 6px;
     }
 
     .hero-meta {
       font-size: 0.92rem;
-      color: var(--text-secondary);
+      color: var(--ink-muted);
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 14px;
+      gap: 12px;
     }
 
-    .hero-meta span {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
+    /* 頂部 總覽 + Day 1 ~ Day 7 分頁列 */
     .nav-wrapper {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(248, 246, 241, 0.94);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border-color);
+      background-color: var(--bg-paper);
+      border-bottom: var(--border-w) solid var(--ink);
       padding: 10px 16px;
     }
 
-    .nav-tabs {
-      max-width: 960px;
+    .nav-bar {
+      max-width: 900px;
       margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .nav-tabs {
       display: flex;
       gap: 8px;
       overflow-x: auto;
@@ -112,15 +175,14 @@
 
     .tab-btn {
       flex: 0 0 auto;
-      border: 1px solid var(--border-color);
-      background: var(--bg-card);
-      color: var(--text-secondary);
-      padding: 8px 16px;
-      border-radius: 999px;
+      border: var(--border-w) solid var(--ink);
+      background-color: var(--bg-paper);
+      color: var(--ink);
+      padding: 7px 14px;
+      border-radius: var(--radius-lg);
       font-size: 0.88rem;
-      font-weight: 500;
+      font-weight: 700;
       cursor: pointer;
-      transition: all 0.2s ease;
       font-family: inherit;
       display: flex;
       flex-direction: column;
@@ -129,143 +191,76 @@
     }
 
     .tab-btn small {
-      font-size: 0.7rem;
-      opacity: 0.8;
-      font-weight: 400;
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      font-weight: 500;
     }
 
     .tab-btn:hover {
-      border-color: var(--accent-primary);
-      color: var(--accent-primary);
+      background-color: var(--bg-soft-pink);
     }
 
     .tab-btn.active {
-      background: var(--accent-primary);
-      color: #FFFFFF;
-      border-color: var(--accent-primary);
-      box-shadow: 0 3px 10px rgba(74, 107, 93, 0.25);
+      background-color: var(--pink);
+      color: var(--ink);
+    }
+
+    .motion-btn {
+      flex-shrink: 0;
+      border: var(--border-w) solid var(--ink);
+      background-color: var(--yellow);
+      color: var(--ink);
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+
+    .motion-btn.off {
+      background-color: var(--blue);
     }
 
     .container {
-      max-width: 920px;
-      margin: 28px auto 0;
-      padding: 0 18px;
+      max-width: 900px;
+      margin: 26px auto 0;
+      padding: 0 16px;
     }
 
     .section-title {
-      font-family: 'Noto Serif TC', serif;
-      font-size: 1.25rem;
-      font-weight: 600;
-      color: var(--text-primary);
+      font-size: 1.22rem;
+      font-weight: 700;
+      color: var(--ink);
       margin-bottom: 16px;
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 8px;
+      background-color: var(--yellow);
+      border: var(--border-w) solid var(--ink);
+      border-radius: var(--radius-pill);
+      padding: 5px 16px;
     }
 
-    .section-title::before {
-      content: "";
-      display: inline-block;
-      width: 4px;
-      height: 18px;
-      background: var(--accent-primary);
-      border-radius: 2px;
-    }
-
-    .overview-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 16px;
-      margin-bottom: 32px;
-    }
-
-    .info-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-lg);
-      padding: 20px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .info-card h3 {
-      font-size: 1rem;
-      font-weight: 600;
-      color: var(--accent-primary);
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      border-bottom: 1px dashed var(--border-color);
-      padding-bottom: 8px;
-    }
-
-    .info-list {
-      list-style: none;
-      font-size: 0.9rem;
-    }
-
-    .info-list li {
-      margin-bottom: 10px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid #F4F1EA;
-    }
-
-    .info-list li:last-child {
-      margin-bottom: 0;
-      padding-bottom: 0;
-      border-bottom: none;
-    }
-
-    .tag-pill {
-      display: inline-block;
-      font-size: 0.74rem;
-      padding: 2px 8px;
-      border-radius: 6px;
-      background: var(--bg-subtle);
-      color: var(--text-secondary);
-      font-weight: 500;
-      margin-right: 4px;
-    }
-
-    .tag-pill.green {
-      background: var(--bg-accent-soft);
-      color: var(--accent-primary);
-    }
-
-    .tag-pill.amber {
-      background: #F9EFE8;
-      color: var(--accent-secondary);
-    }
-
-    .subtle-hint {
-      display: block;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      margin-top: 5px;
-      font-weight: 400;
-    }
-
+    /* 總覽頁：每日摘要卡片 */
     .day-overview-list {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
       gap: 14px;
-      margin-bottom: 36px;
+      margin-bottom: 32px;
     }
 
     .day-mini-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
+      background-color: var(--bg-paper);
+      border: var(--border-w) solid var(--ink);
+      border-radius: var(--radius-lg);
       padding: 16px;
       cursor: pointer;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-      box-shadow: var(--shadow-sm);
     }
 
     .day-mini-card:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-md);
-      border-color: var(--accent-primary);
+      background-color: var(--bg-soft-yellow);
     }
 
     .day-mini-header {
@@ -277,35 +272,107 @@
 
     .day-mini-num {
       font-weight: 700;
-      color: var(--accent-primary);
-      font-size: 0.95rem;
+      color: var(--ink);
+      background-color: var(--pink);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius-pill);
+      padding: 1px 10px;
+      font-size: 0.86rem;
     }
 
     .day-mini-date {
-      font-size: 0.8rem;
-      color: var(--text-muted);
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      font-weight: 700;
     }
 
     .day-mini-route {
-      font-weight: 600;
-      font-size: 0.95rem;
-      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--ink);
       margin-bottom: 6px;
     }
 
     .day-mini-highlights {
-      font-size: 0.82rem;
-      color: var(--text-secondary);
-      line-height: 1.5;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
     }
 
-    .day-header-banner {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
+    /* 總覽頁：航班 / 住宿 / 已預訂巴士 */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .info-card {
+      background-color: var(--bg-paper);
+      border: var(--border-w) solid var(--ink);
       border-radius: var(--radius-lg);
-      padding: 20px 24px;
-      margin-bottom: 24px;
-      box-shadow: var(--shadow-sm);
+      padding: 18px;
+    }
+
+    .info-card h3 {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px dashed var(--ink);
+    }
+
+    .info-list {
+      list-style: none;
+      font-size: 0.9rem;
+    }
+
+    .info-list li {
+      margin-bottom: 12px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--bg-soft-yellow);
+    }
+
+    .info-list li:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .tag-pill {
+      display: inline-block;
+      font-size: 0.76rem;
+      padding: 2px 9px;
+      border-radius: var(--radius-pill);
+      border: 2px solid var(--ink);
+      background-color: var(--yellow);
+      color: var(--ink);
+      font-weight: 700;
+      margin-right: 4px;
+    }
+
+    .tag-pill.pink {
+      background-color: var(--pink);
+    }
+
+    .tag-pill.blue {
+      background-color: var(--blue);
+    }
+
+    .subtle-hint {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      margin-top: 5px;
+    }
+
+    /* 單日頁面：標題與時間軸 */
+    .day-header-banner {
+      background-color: var(--yellow);
+      border: var(--border-w) solid var(--ink);
+      border-radius: var(--radius-xl);
+      padding: 18px 20px;
+      margin-bottom: 22px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -314,16 +381,22 @@
     }
 
     .day-header-banner h2 {
-      font-family: 'Noto Serif TC', serif;
-      font-size: 1.4rem;
-      color: var(--text-primary);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--ink);
     }
 
     .day-header-banner .route-sub {
-      color: var(--accent-primary);
+      color: var(--ink);
       font-weight: 500;
-      font-size: 0.95rem;
-      margin-top: 2px;
+      font-size: 0.94rem;
+      margin-top: 3px;
+    }
+
+    .day-banner-svg {
+      width: 76px;
+      height: 60px;
+      flex-shrink: 0;
     }
 
     .timeline {
@@ -335,45 +408,39 @@
       content: "";
       position: absolute;
       left: 7px;
-      top: 12px;
-      bottom: 12px;
-      width: 2px;
-      background: var(--border-color);
+      top: 14px;
+      bottom: 14px;
+      width: 3px;
+      background-color: var(--ink);
+      border-radius: 999px;
     }
 
     .stop-card {
       position: relative;
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
+      background-color: var(--bg-paper);
+      border: var(--border-w) solid var(--ink);
+      border-radius: var(--radius-lg);
       padding: 16px 18px;
-      box-shadow: var(--shadow-sm);
-      transition: border-color 0.2s ease;
-    }
-
-    .stop-card:hover {
-      border-color: #C7D3CC;
     }
 
     .stop-card::before {
       content: "";
       position: absolute;
-      left: -22px;
-      top: 20px;
-      width: 12px;
-      height: 12px;
+      left: -23px;
+      top: 22px;
+      width: 14px;
+      height: 14px;
       border-radius: 50%;
-      background: var(--accent-primary);
-      border: 3px solid var(--bg-base);
-      box-shadow: 0 0 0 1px var(--accent-primary);
+      background-color: var(--pink);
+      border: var(--border-w) solid var(--ink);
     }
 
     .stop-top {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
+      align-items: center;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
     }
 
     .stop-time-group {
@@ -384,65 +451,67 @@
     }
 
     .stop-time {
-      font-size: 1.02rem;
+      font-size: 1rem;
       font-weight: 700;
-      color: var(--accent-primary);
-      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+      background-color: var(--bg-soft-yellow);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius-pill);
+      padding: 2px 10px;
     }
 
     .stop-duration {
       font-size: 0.78rem;
-      background: var(--bg-subtle);
-      color: var(--text-secondary);
+      background-color: var(--bg-soft-blue);
+      border: 2px solid var(--ink);
+      color: var(--ink);
+      font-weight: 700;
       padding: 2px 9px;
-      border-radius: 999px;
+      border-radius: var(--radius-pill);
     }
 
     .stop-title {
       font-size: 1.08rem;
-      font-weight: 600;
-      color: var(--text-primary);
-      margin-top: 6px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 8px;
     }
 
     .map-btn {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       font-size: 0.8rem;
-      font-weight: 500;
-      color: var(--accent-primary);
-      background: var(--bg-accent-soft);
-      border: 1px solid rgba(74, 107, 93, 0.25);
-      padding: 5px 12px;
-      border-radius: 999px;
+      font-weight: 700;
+      color: var(--ink);
+      background-color: var(--blue);
+      border: 2px solid var(--ink);
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
       text-decoration: none;
-      transition: all 0.2s ease;
       white-space: nowrap;
-      -webkit-tap-highlight-color: transparent;
     }
 
-    .map-btn:hover, .map-btn:active {
-      background: var(--accent-primary);
-      color: #FFFFFF;
+    .map-btn:hover {
+      background-color: var(--yellow);
     }
 
     .note-box {
       margin-top: 10px;
       padding: 8px 12px;
-      background: #FAF7F0;
-      border-left: 3px solid var(--accent-secondary);
-      border-radius: 0 6px 6px 0;
+      background-color: var(--bg-soft-pink);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius-md);
       font-size: 0.86rem;
-      color: var(--text-secondary);
+      color: var(--ink);
     }
 
     .sub-spots {
       margin-top: 12px;
       padding-top: 10px;
-      border-top: 1px dashed var(--border-color);
+      border-top: 2px dashed var(--ink);
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
       gap: 8px;
     }
 
@@ -450,39 +519,30 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: var(--bg-base);
-      padding: 8px 12px;
-      border-radius: var(--radius-sm);
-      font-size: 0.86rem;
-      border: 1px solid var(--border-color);
+      background-color: var(--bg-soft-yellow);
+      padding: 8px 11px;
+      border-radius: var(--radius-md);
+      font-size: 0.85rem;
+      font-weight: 700;
+      border: 2px solid var(--ink);
       gap: 8px;
-    }
-
-    .sub-spot-item span {
-      font-weight: 500;
-      color: var(--text-primary);
     }
 
     .sub-spot-item a {
       font-size: 0.75rem;
-      color: var(--accent-primary);
+      font-weight: 700;
+      color: var(--ink);
       text-decoration: none;
-      background: var(--bg-card);
-      padding: 4px 9px;
-      border-radius: 6px;
-      border: 1px solid var(--border-color);
+      background-color: var(--blue);
+      border: 2px solid var(--ink);
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
       white-space: nowrap;
     }
 
-    .sub-spot-item a:hover, .sub-spot-item a:active {
-      background: var(--accent-primary);
-      color: #fff;
-    }
-
-    /* Transit Connector between stops */
+    /* 站點間移動方式（輕量呈現，不包大框） */
     .transit-connector {
-      position: relative;
-      padding: 14px 0 14px 12px;
+      padding: 12px 4px 12px 8px;
       display: flex;
       flex-direction: column;
       gap: 6px;
@@ -498,61 +558,79 @@
     .transit-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      background: #EFECE4;
-      color: var(--text-secondary);
+      gap: 5px;
+      background-color: var(--yellow);
+      border: 2px solid var(--ink);
+      color: var(--ink);
       font-size: 0.82rem;
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-weight: 500;
+      padding: 3px 11px;
+      border-radius: var(--radius-pill);
+      font-weight: 700;
     }
 
-    .transit-pill.flight {
-      background: #E7EFF4;
-      color: #3D5F70;
+    .transit-pill.pink {
+      background-color: var(--pink);
     }
 
-    .transit-pill.bus-reserved {
-      background: #F6ECE4;
-      color: #9A5E38;
+    .transit-pill.blue {
+      background-color: var(--blue);
     }
 
     .route-dir-btn {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       font-size: 0.8rem;
-      font-weight: 500;
-      color: #FFFFFF;
-      background: var(--accent-blue);
-      border: 1px solid var(--accent-blue);
-      padding: 5px 13px;
-      border-radius: 999px;
+      font-weight: 700;
+      color: var(--ink);
+      background-color: var(--bg-paper);
+      border: 2px solid var(--ink);
+      padding: 3px 11px;
+      border-radius: var(--radius-pill);
       text-decoration: none;
-      transition: opacity 0.2s ease, transform 0.1s ease;
-      box-shadow: 0 2px 6px rgba(59, 105, 120, 0.2);
-      -webkit-tap-highlight-color: transparent;
+      white-space: nowrap;
     }
 
-    .route-dir-btn:hover, .route-dir-btn:active {
-      opacity: 0.9;
-      transform: translateY(-1px);
+    .route-dir-btn:hover {
+      background-color: var(--blue);
     }
 
     .transit-note {
       font-size: 0.82rem;
-      color: var(--accent-secondary);
-      padding-left: 6px;
+      color: var(--ink-muted);
+      padding-left: 4px;
     }
 
-    /* Packing Checklist Widget */
+    /* 單日頁面底部：前一天 / 下一天 */
+    .day-nav-footer {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 26px;
+      gap: 12px;
+    }
+
+    .day-nav-footer button {
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      border: var(--border-w) solid var(--ink);
+      background-color: var(--pink);
+      color: var(--ink);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .day-nav-footer button:hover {
+      background-color: var(--yellow);
+    }
+
+    /* 總覽頁：可打勾待辦清單 */
     .checklist-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-lg);
-      padding: 22px;
-      box-shadow: var(--shadow-sm);
-      margin-top: 28px;
+      background-color: var(--bg-paper);
+      border: var(--border-w) solid var(--ink);
+      border-radius: var(--radius-xl);
+      padding: 20px;
     }
 
     .checklist-header {
@@ -566,18 +644,19 @@
 
     .progress-bar-wrap {
       width: 100%;
-      height: 8px;
-      background: var(--bg-subtle);
-      border-radius: 999px;
+      height: 12px;
+      background-color: var(--bg-paper);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius-pill);
       overflow: hidden;
       margin-bottom: 18px;
     }
 
     .progress-bar-fill {
       height: 100%;
-      background: var(--accent-primary);
+      background-color: var(--pink);
       width: 0%;
-      transition: width 0.3s ease;
+      transition: width 0.25s ease;
     }
 
     .checklist-categories {
@@ -587,38 +666,43 @@
     }
 
     .check-group h4 {
-      font-size: 0.9rem;
-      color: var(--accent-primary);
+      font-size: 0.92rem;
+      color: var(--ink);
+      background-color: var(--bg-soft-yellow);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius-pill);
+      padding: 2px 10px;
+      display: inline-block;
       margin-bottom: 8px;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .check-item {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       gap: 9px;
       padding: 6px 8px;
-      border-radius: 6px;
+      border-radius: var(--radius-md);
       cursor: pointer;
       font-size: 0.88rem;
-      transition: background 0.15s ease;
-      user-select: none;
     }
 
     .check-item:hover {
-      background: var(--bg-base);
+      background-color: var(--bg-soft-blue);
     }
 
     .check-item input[type="checkbox"] {
-      accent-color: var(--accent-primary);
-      width: 16px;
-      height: 16px;
+      accent-color: var(--ink);
+      width: 17px;
+      height: 17px;
+      margin-top: 2px;
       cursor: pointer;
+      flex-shrink: 0;
     }
 
     .check-item.checked span {
       text-decoration: line-through;
-      color: var(--text-muted);
+      color: var(--ink-muted);
     }
 
     .add-item-form {
@@ -626,99 +710,54 @@
       gap: 8px;
       margin-top: 16px;
       padding-top: 14px;
-      border-top: 1px dashed var(--border-color);
+      border-top: 2px dashed var(--ink);
     }
 
     .add-item-form input {
       flex: 1;
-      padding: 8px 12px;
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-sm);
+      padding: 8px 13px;
+      border: var(--border-w) solid var(--ink);
+      border-radius: var(--radius-pill);
       font-family: inherit;
       font-size: 0.88rem;
-      background: var(--bg-base);
-    }
-
-    .add-item-form input:focus {
-      outline: none;
-      border-color: var(--accent-primary);
-      background: #FFF;
+      background-color: var(--bg-paper);
+      color: var(--ink);
     }
 
     .btn-small {
-      padding: 7px 14px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--accent-primary);
-      background: var(--accent-primary);
-      color: #FFF;
+      padding: 7px 15px;
+      border-radius: var(--radius-pill);
+      border: var(--border-w) solid var(--ink);
+      background-color: var(--pink);
+      color: var(--ink);
       font-size: 0.84rem;
+      font-weight: 700;
       cursor: pointer;
       font-family: inherit;
     }
 
     .btn-ghost {
-      padding: 5px 10px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-color);
-      background: transparent;
-      color: var(--text-secondary);
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      border: 2px solid var(--ink);
+      background-color: var(--blue);
+      color: var(--ink);
       font-size: 0.78rem;
+      font-weight: 700;
       cursor: pointer;
       font-family: inherit;
-    }
-
-    .btn-ghost:hover {
-      border-color: var(--accent-secondary);
-      color: var(--accent-secondary);
-    }
-
-    .day-nav-footer {
-      display: flex;
-      justify-content: space-between;
-      margin-top: 28px;
-      gap: 12px;
-    }
-
-    .day-nav-footer button {
-      padding: 10px 18px;
-      border-radius: 999px;
-      border: 1px solid var(--border-color);
-      background: var(--bg-card);
-      color: var(--text-primary);
-      font-size: 0.88rem;
-      font-weight: 500;
-      cursor: pointer;
-      font-family: inherit;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .day-nav-footer button:hover {
-      border-color: var(--accent-primary);
-      color: var(--accent-primary);
-    }
-
-    .notice-banner {
-      background: #F4F1EA;
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
-      padding: 12px 16px;
-      font-size: 0.84rem;
-      color: var(--text-secondary);
-      margin-bottom: 20px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
     }
 
     @media (max-width: 600px) {
       .hero {
-        padding: 28px 16px 24px;
+        padding: 20px 14px 18px;
       }
-      .day-header-banner {
-        padding: 16px;
+      .day-header-banner, .stop-card {
+        padding: 15px;
       }
-      .stop-card {
-        padding: 14px;
+      .motion-btn {
+        font-size: 0.74rem;
+        padding: 5px 9px;
       }
     }
   </style>
@@ -726,42 +765,85 @@
 <body>
 
   <header class="hero">
-    <div class="hero-badge">WINTER TRIP ITINERARY · 2026</div>
-    <h1>名古屋 7日遊</h1>
-    <div class="hero-meta">
-      <span>📅 2026/12/23 (三) — 2026/12/29 (二)</span>
-      <span>📍 名古屋 · 犬山 · 白川鄉 · 高山 · 新穗高</span>
+    <div class="hero-inner">
+      <div class="hero-svg-wrap">
+        <svg class="hero-svg" viewBox="0 0 520 195" role="img" aria-label="名古屋城、合掌村、電車與冬日山景繪本插圖">
+          <!-- 水色冬山 -->
+          <polygon points="24,148 118,62 212,148" fill="#A8D3E6" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round" />
+          <polygon points="118,62 142,86 126,92 118,84 108,92 94,86" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2.5" stroke-linejoin="round" />
+
+          <!-- 珊瑚粉合掌村小屋 -->
+          <g class="anim-sway">
+            <polygon points="56,148 100,98 144,148" fill="#F2A497" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round" />
+            <rect x="74" y="126" width="52" height="22" fill="#FFFCF6" stroke="#3E3A39" stroke-width="3" />
+            <rect x="95" y="132" width="10" height="16" fill="#F6D27A" stroke="#3E3A39" stroke-width="2.5" />
+          </g>
+
+          <!-- 名古屋城地標 -->
+          <g class="anim-float">
+            <rect x="224" y="112" width="72" height="36" fill="#FFFCF6" stroke="#3E3A39" stroke-width="3" />
+            <polygon points="212,112 260,88 308,112" fill="#F2A497" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round" />
+            <rect x="238" y="76" width="44" height="13" fill="#FFFCF6" stroke="#3E3A39" stroke-width="3" />
+            <polygon points="230,76 260,55 290,76" fill="#F2A497" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round" />
+            <circle cx="260" cy="48" r="6" fill="#F6D27A" stroke="#3E3A39" stroke-width="2.5" />
+          </g>
+
+          <!-- 山吹黃電車交通工具 -->
+          <g class="anim-glide">
+            <rect x="336" y="110" width="124" height="38" rx="14" fill="#F6D27A" stroke="#3E3A39" stroke-width="3" />
+            <rect x="348" y="118" width="24" height="13" rx="4" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2.5" />
+            <rect x="380" y="118" width="24" height="13" rx="4" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2.5" />
+            <rect x="412" y="118" width="24" height="13" rx="4" fill="#A8D3E6" stroke="#3E3A39" stroke-width="2.5" />
+            <circle cx="364" cy="151" r="8.5" fill="#FFFCF6" stroke="#3E3A39" stroke-width="3" />
+            <circle cx="432" cy="151" r="8.5" fill="#FFFCF6" stroke="#3E3A39" stroke-width="3" />
+          </g>
+
+          <!-- 地面與裝飾 -->
+          <circle cx="480" cy="42" r="11" fill="#F2A497" stroke="#3E3A39" stroke-width="3" class="anim-float" />
+          <circle cx="452" cy="70" r="6" fill="#A8D3E6" stroke="#3E3A39" stroke-width="2.5" />
+          <path d="M 16 155 Q 140 148 260 155 T 504 155" fill="none" stroke="#3E3A39" stroke-width="3" stroke-linecap="round" />
+        </svg>
+      </div>
+
+      <div class="hero-badge">WINTER TRIP · 2026</div>
+      <h1>名古屋 7日遊</h1>
+      <div class="hero-meta">
+        <span>📅 2026/12/23 (三) — 2026/12/29 (二)</span>
+        <span>📍 名古屋 · 犬山 · 白川鄉 · 高山 · 新穗高</span>
+      </div>
     </div>
   </header>
 
-  <nav class="nav-wrapper">
-    <div class="nav-tabs" id="navTabs"></div>
+  <nav class="nav-wrapper" aria-label="行程分頁">
+    <div class="nav-bar">
+      <div class="nav-tabs" id="navTabs"></div>
+      <button type="button" id="motionToggleBtn" class="motion-btn" onclick="toggleReducedMotion()">
+        ✨ 動態：開
+      </button>
+    </div>
   </nav>
 
   <main class="container" id="appContent"></main>
 
   <script>
-    const SANCO_MAIN_NAME = "三交イン名古屋新幹線口";
-    const SANCO_MAIN_QUERY = "三交イン名古屋新幹線口,愛知県名古屋市中村区椿町7-23";
-    const SANCO_MAIN_PLACE_ID = "ChIJJUyeauZ2A2ARP1kg84A0l04";
-    
+    const SANCO_MAIN_NAME = "三交イン名古屋新幹線口 本館";
+    const SANCO_MAIN_QUERY = "Sanco Inn Nagoya Shinkansenguchi, 7-23 Tsubakicho, Nakamura Ward, Nagoya, Aichi 453-0015";
+
     const tripData = {
-      title: "名古屋市7日遊",
-      dateRange: "2026-12-23 - 2026-12-29",
       flights: [
-       {
+        {
           direction: "去程 · Day 1 (2026/12/23)",
           flightNo: "台灣虎航 IT206",
-          route: "桃園機場第一航廈 (06:45 報到/停留2小時) → 中部國際機場車站 (12:40)",
+          route: "桃園機場第一航廈 (06:45 報到/停留2小時) → 中部國際機場 (12:40)",
           duration: "飛行時間 2 小時 55 分鐘",
-          note: "06:45 抵達桃園第一航廈（起飛約 08:45，日本時間 12:40 抵達中部國際機場）。"
+          note: "起飛約 08:45，日本時間 12:40 抵達中部國際機場；抵達後需搭乘接駁車至第一航廈轉乘名鐵特急。"
         },
         {
           direction: "回程 · Day 7 (2026/12/29)",
           flightNo: "台灣虎航 IT207",
-          route: "名古屋中部國際機場第2航廈 (11:20 報到/停留2小時) → 桃園機場第一航廈 (15:55)",
+          route: "名古屋中部國際機場第二航廈 (11:20 報到/停留2小時) → 桃園機場第一航廈 (15:55)",
           duration: "飛行時間 3 小時 35 分鐘",
-          note: "11:20 抵達第2航廈（起飛約 13:20，台灣時間 15:55 抵達桃園第一航廈）。"
+          note: "起飛約 13:20，台灣時間 15:55 抵達桃園第一航廈。"
         }
       ],
       accommodations: [
@@ -769,8 +851,7 @@
           nights: "Day 1 - Day 2 (12/23 - 12/25，共 2 晚)",
           name: SANCO_MAIN_NAME,
           mapQuery: SANCO_MAIN_QUERY,
-          placeId: SANCO_MAIN_PLACE_ID,
-          note: "位於名古屋車站新幹線口附近，交通便利。"
+          note: "位於名古屋車站新幹線口附近，方便往返機場與名鐵巴士中心。"
         },
         {
           nights: "Day 3 (12/25 - 12/26，共 1 晚)",
@@ -802,25 +883,26 @@
           date: "2026/12/23",
           weekday: "週三",
           route: "台灣 → 名古屋",
-          highlights: "IT206 抵達名古屋、熱田神宮、熱田蓬萊軒鰻魚飯、Sky Promenade 夜景",
+          highlights: "抵達名古屋、熱田神宮、熱田蓬萊軒鰻魚飯、Sky Promenade 夜景",
+          svgType: "train",
           stops: [
             {
               time: "06:45",
               name: "桃園機場第一航廈",
               duration: "停留時間: 2小時",
               mapQuery: "桃園國際機場第一航廈",
-              hint: "表定航班起飛約 08:45，提前2小時報到（台日有 1 小時時差）。",
-              transitToNext: { mode: "飛機 IT206", duration: "2 小時 55 分鐘", type: "flight", hideRouteBtn: true }
+              hint: "表定起飛約 08:45，提前2小時報到（台日有 1 小時時差）。",
+              transitToNext: { mode: "飛機 IT206", duration: "2 小時 55 分鐘", type: "blue", hideRouteBtn: true }
             },
             {
               time: "12:40",
-              name: "中部国際空港駅",
+              name: "中部國際機場",
               duration: "停留時間: 1小時20分鐘",
               mapQuery: "中部国際空港駅",
               transitToNext: {
                 mode: "名鐵特急",
                 duration: "38 分鐘",
-                note: "搭乘接駁車至一航再轉名鐵特急"
+                note: "搭乘接駁車至一航轉名鐵特急"
               }
             },
             {
@@ -840,7 +922,7 @@
             },
             {
               time: "16:37",
-              name: "熱田蓬萊軒 神宮店",
+              name: "熱田蓬萊軒神宮店",
               duration: "停留時間: 15分鐘",
               mapQuery: "あつた蓬莱軒 神宮店",
               note: "領號碼牌",
@@ -856,7 +938,7 @@
             },
             {
               time: "18:14",
-              name: "熱田蓬萊軒 神宮店",
+              name: "熱田蓬萊軒神宮店",
               duration: "停留時間: 1小時30分鐘",
               mapQuery: "あつた蓬莱軒 神宮店",
               transitToNext: {
@@ -867,7 +949,7 @@
             },
             {
               time: "20:12",
-              name: "三交イン名古屋新幹線口",
+              name: SANCO_MAIN_NAME,
               duration: "停留時間: 30分鐘",
               mapQuery: SANCO_MAIN_QUERY,
               note: "飯店 check in，休息後去看夜景",
@@ -883,9 +965,9 @@
             },
             {
               time: "22:02",
-              name: "三交イン名古屋新幹線口",
+              name: SANCO_MAIN_NAME,
               duration: "返回住宿",
-              mapQuery: "三交イン名古屋新幹線口"
+              mapQuery: SANCO_MAIN_QUERY
             }
           ]
         },
@@ -894,13 +976,14 @@
           date: "2026/12/24",
           weekday: "週四",
           route: "名古屋 → 犬山市 → 大須",
-          highlights: "犬山城、犬山城下町、大須散策、聖誕樹",
+          highlights: "犬山城、三光稻荷神社、犬山城下町、大須散策、聖誕樹、風來坊雞翅",
+          svgType: "castle",
           stops: [
             {
               time: "08:20",
-              name: "三交イン名古屋新幹線口",
+              name: SANCO_MAIN_NAME,
               duration: "出發",
-              mapQuery: "三交イン名古屋新幹線口 愛知県名古屋市中村区椿町7-23",
+              mapQuery: SANCO_MAIN_QUERY,
               transitToNext: { mode: "地鐵（含名鐵犬山線）", duration: "45 分鐘" }
             },
             {
@@ -964,7 +1047,7 @@
               name: "名鐵名古屋",
               duration: "停留時間: 30分鐘",
               mapQuery: "名鉄名古屋駅",
-              note: "可在車站內逛逛",
+              note: "可在車站內逛逛，但17:00前一定要到矢場町車站！",
               transitToNext: { mode: "地鐵", duration: "20 分鐘" }
             },
             {
@@ -972,21 +1055,21 @@
               name: "矢場町散策（大須・矢場町自由逛街）",
               duration: "自由活動至 20:00",
               mapQuery: "矢場町駅",
-              note: "20:00 至「エディオン久屋広場（久屋広場）」集合",
+              note: "8點改至「エディオン久屋広場（久屋広場）」集合",
               subSpots: [
                 { name: "コンパル 大須本店 (Konparu)", query: "コンパル 大須本店" },
                 { name: "矢場丼 矢場町本店", query: "矢場とん 矢場町本店" },
                 { name: "Nagoya Zero Gate", query: "名古屋ゼロゲート" },
                 { name: "名古屋PARCO", query: "名古屋PARCO" }
               ],
-              transitToNext: { mode: "步行", duration: "約 4 分鐘" }
+              transitToNext: { mode: "步行", duration: "約 4 分鐘（自矢場町站／PARCO 步行前往）" }
             },
             {
               time: "20:00",
               name: "エディオン久屋広場（久屋広場）",
               duration: "停留時間: 40分鐘",
               mapQuery: "エディオン久屋広場",
-              note: "20:00 集合至大型聖誕樹（⚠️ 需留意只營業到 21:00）",
+              note: "20:00 集合看大型聖誕樹（⚠️ 需留意只營業到 21:00）",
               transitToNext: { mode: "地鐵", duration: "約 20 分鐘" }
             },
             {
@@ -997,22 +1080,23 @@
               note: "位於大名古屋大廈 5F 看聖誕燈飾（⚠️ 需留意只營業到 23:00）",
               transitToNext: {
                 mode: "步行",
-                duration: "約 12 分鐘"
+                duration: "約 6 分鐘",
+                note: "離開空中花園後前往外帶雞翅"
               }
             },
             {
-              time: "21:42",
-              name: "風来坊 名駅新幹線口店",
+              time: "21:46",
+              name: "風來坊 名駅新幹線口店",
               duration: "外帶雞翅",
-              mapQuery: "風来坊 名駅新幹線口店",
-              note: "雞翅外帶回飯店享用即可",
+              mapQuery: "風來坊 名駅新幹線口店",
+              note: "雞翅外帶回飯店即可",
               transitToNext: { mode: "步行", duration: "約 2 分鐘" }
             },
             {
-              time: "22:10",
-              name: "三交イン名古屋新幹線口",
+              time: "22:00",
+              name: SANCO_MAIN_NAME,
               duration: "返回住宿",
-              mapQuery: "三交イン名古屋新幹線口,愛知県名古屋市中村区椿町7-23"
+              mapQuery: SANCO_MAIN_QUERY
             }
           ]
         },
@@ -1021,13 +1105,14 @@
           date: "2026/12/25",
           weekday: "週五",
           route: "名古屋 → 白川鄉 → 高山市",
-          highlights: "白川鄉、天守閣展望台、合掌村散策、入住高山",
+          highlights: "天守閣展望台、合掌村散策、入住高山",
+          svgType: "village",
           stops: [
             {
               time: "07:20",
-              name: "三交イン名古屋新幹線口",
+              name: SANCO_MAIN_NAME,
               duration: "退房，並寄放行李箱",
-              mapQuery: "三交イン名古屋新幹線口",
+              mapQuery: SANCO_MAIN_QUERY,
               hint: "因需移動至白川鄉與高山，攜帶輕便行李即可。",
               transitToNext: { mode: "步行", duration: "20 分鐘" }
             },
@@ -1040,7 +1125,7 @@
                 mode: "巴士 7:50 - 10:32",
                 duration: "2 小時 42 分鐘",
                 note: "巴士已預訂",
-                type: "bus-reserved"
+                type: "pink"
               }
             },
             {
@@ -1067,9 +1152,12 @@
             },
             {
               time: "13:41",
-              name: "白川鄉合掌村 散策",
+              name: "白川鄉合掌村",
               duration: "停留時間: 2小時30分鐘",
               mapQuery: "白川郷合掌造り集落",
+              subSpots: [
+                { name: "白川鄉 布丁的家", query: "白川郷 ぷりんの家" },
+            ],
               transitToNext: { mode: "步行", duration: "4 分鐘" }
             },
             {
@@ -1081,7 +1169,7 @@
                 mode: "巴士 16:35 - 17:25",
                 duration: "50 分鐘",
                 note: "巴士已預訂",
-                type: "bus-reserved"
+                type: "pink"
               }
             },
             {
@@ -1096,7 +1184,7 @@
               name: "糸守",
               duration: "抵達住宿",
               mapQuery: "糸守 高山",
-              hint: "今日晚餐未特定安排，於高山市區自由覓食。"
+              hint: "今日晚餐未特定安排，可於高山市區自由覓食。"
             }
           ]
         },
@@ -1105,14 +1193,15 @@
           date: "2026/12/26",
           weekday: "週六",
           route: "高山市 → 新穗高纜車",
-          highlights: "新穗高纜車、舩坂酒造店、中橋公園夜色",
+          highlights: "新穗高纜車、舩坂酒造店、高山市、弱尊咖哩、中橋公園夜色",
+          svgType: "mountain",
           stops: [
             {
               time: "08:15",
               name: "糸守",
               duration: "退房出發",
               mapQuery: "糸守 高山",
-              hint: "若有大件行李，可先寄放於高山濃飛巴士中心置物櫃。",
+              hint: "若有大件行李，ˋ可先寄放於高山濃飛巴士中心置物櫃。",
               transitToNext: { mode: "步行", duration: "8 分鐘" }
             },
             {
@@ -1127,7 +1216,7 @@
               name: "新穗高纜車 (巴士站)",
               duration: "停留時間: 4小時39分鐘",
               mapQuery: "新穂高ロープウェイ",
-              hint: "山頂氣溫極低（常低於 -10°C），需做好保暖與防滑鞋具準備。",
+              hint: "山頂氣溫極低（常低於 -10°C），需做好防風保暖與防滑鞋具準備。",
               transitToNext: { mode: "巴士 14:55 - 16:32", duration: "1 小時 37 分鐘" }
             },
             {
@@ -1179,7 +1268,8 @@
           date: "2026/12/27",
           weekday: "週日",
           route: "高山市 → 名古屋市區",
-          highlights: "宮川朝市、飛驒大鍾乳石洞、飛驒老街、返抵名古屋",
+          highlights: "宮川朝市、飛驒大鍾乳石洞、飛驒老街、麵家獅子丸",
+          svgType: "train",
           stops: [
             {
               time: "07:40",
@@ -1193,6 +1283,9 @@
               name: "宮川朝市",
               duration: "停留時間: 1小時25分鐘",
               mapQuery: "宮川朝市",
+              subSpots: [
+                { name: "Takoyaki Sago 章魚燒", query: "たこ焼きさごう" },
+            ],
               transitToNext: { mode: "步行", duration: "13 分鐘" }
             },
             {
@@ -1205,7 +1298,7 @@
             },
             {
               time: "10:08",
-              name: "鍾乳洞口 巴士站",
+              name: "鍾乳洞口",
               duration: "下車",
               mapQuery: "鍾乳洞口 バス停",
               transitToNext: { mode: "步行", duration: "1 分鐘" }
@@ -1237,7 +1330,6 @@
               name: "飛騨大鐘乳石洞",
               duration: "停留時間: 10分鐘",
               mapQuery: "飛騨大鍾乳洞",
-              note: "等待接駁車返回巴士站",
               transitToNext: { mode: "接駁車", duration: "4 分鐘" }
             },
             {
@@ -1249,7 +1341,7 @@
             },
             {
               time: "13:49",
-              name: "鍾乳洞口 巴士站",
+              name: "鍾乳洞口",
               duration: "停留時間: 10分鐘",
               mapQuery: "鍾乳洞口 バス停",
               transitToNext: { mode: "巴士 13:59 - 14:31", duration: "33 分鐘" }
@@ -1277,7 +1369,7 @@
                 mode: "巴士 17:00 - 19:35",
                 duration: "2 小時 38 分鐘",
                 note: "巴士已預約",
-                type: "bus-reserved"
+                type: "pink"
               }
             },
             {
@@ -1296,9 +1388,9 @@
             },
             {
               time: "20:53",
-              name: "三交イン名古屋新幹線口",
+              name: SANCO_MAIN_NAME,
               duration: "辦理入住",
-              mapQuery: "三交イン名古屋新幹線口"
+              mapQuery: SANCO_MAIN_QUERY
             }
           ]
         },
@@ -1307,13 +1399,14 @@
           date: "2026/12/28",
           weekday: "週一",
           route: "名古屋市區",
-          highlights: "早餐、名古屋城、大須商店街、HARBS、榮商圈",
+          highlights: "Renga-tei 早餐、名古屋城、大須商店街、HARBS、榮商圈、中部電力未來塔",
+          svgType: "castle",
           stops: [
             {
               time: "07:45",
-              name: "三交イン名古屋新幹線口",
+              name: SANCO_MAIN_NAME,
               duration: "出發",
-              mapQuery: "三交イン名古屋新幹線口",
+              mapQuery: SANCO_MAIN_QUERY,
               transitToNext: { mode: "地鐵", duration: "15 分鐘" }
             },
             {
@@ -1321,8 +1414,6 @@
               name: "Renga-tei",
               duration: "停留時間: 1小時",
               mapQuery: "カフェ れんが亭 名古屋",
-
-              hint: "品嚐名古屋特色早餐：小倉紅豆吐司。",
               transitToNext: { mode: "地鐵", duration: "19 分鐘" }
             },
             {
@@ -1330,7 +1421,7 @@
               name: "名古屋城",
               duration: "停留時間: 1小時30分鐘",
               mapQuery: "名古屋城",
-              hint: "名古屋城12/29-1/1 休館，今日為本年最後一天，建議可以提早到。另外，德川園今日公休",
+              hint: "名古屋城於 12/29-1/1 休館，今日為本年最後一天，建議可以提早到。德川園周一公休。",
               transitToNext: { mode: "步行", duration: "6 分鐘" }
             },
             {
@@ -1349,7 +1440,7 @@
             },
             {
               time: "12:44",
-              name: "大須商店街 (名古屋)",
+              name: "大須商店街",
               duration: "停留時間: 1小時30分鐘",
               mapQuery: "大須商店街",
               transitToNext: { mode: "地鐵", duration: "17 分鐘" }
@@ -1359,7 +1450,7 @@
               name: "水果蛋糕 HARBS 本店",
               duration: "停留時間: 20分鐘",
               mapQuery: "HARBS 栄本店",
-              hint: "內用通常需排隊，建議以外帶為主。",
+              hint: "內用通常需排隊，建議外帶至公園享用。",
               transitToNext: { mode: "步行", duration: "2 分鐘" }
             },
             {
@@ -1377,7 +1468,8 @@
               subSpots: [
                 { name: "唐吉訶德榮本店", query: "ドン・キホーテ 栄本店" },
                 { name: "藍瓶咖啡名古屋榮", query: "ブルーボトルコーヒー 名古屋栄カフェ" },
-                { name: "HOKA 中日大樓店", query: "HOKA 中日ビル" }
+                { name: "HOKA 中日大樓店", query: "HOKA 中日ビル" },
+                { name: "無印良品 Maruei Galleria店", query: "無印良品 マルエイガレリア" }
               ],
               transitToNext: { mode: "步行", duration: "約 5 分鐘" }
             },
@@ -1405,9 +1497,9 @@
             },
             {
               time: "20:39",
-              name: "三交イン名古屋新幹線口",
+              name: SANCO_MAIN_NAME,
               duration: "返回住宿",
-              mapQuery: "三交イン名古屋新幹線口"
+              mapQuery: SANCO_MAIN_QUERY
             }
           ]
         },
@@ -1417,17 +1509,18 @@
           weekday: "週二",
           route: "名古屋 → 台灣",
           highlights: "波音博物館 FLIGHT OF DREAMS、中部國際機場、返台",
+          svgType: "train",
           stops: [
             {
               time: "08:00",
-              name: "三交イン名古屋新幹線口",
+              name: SANCO_MAIN_NAME,
               duration: "退房出發",
-              mapQuery: "三交イン名古屋新幹線口",
+              mapQuery: SANCO_MAIN_QUERY,
               transitToNext: { mode: "名鐵特急", duration: "50 分鐘" }
             },
             {
               time: "08:49",
-              name: "中部国際空港駅",
+              name: "中部國際機場車站",
               duration: "停留時間: 1小時30分鐘",
               mapQuery: "中部国際空港駅",
               hint: "可先在一航購買完蝦仙貝，再前往波音博物館。",
@@ -1442,11 +1535,11 @@
             },
             {
               time: "11:20",
-              name: "名古屋中部國際機場第2航廈",
+              name: "中部國際機場第二航廈",
               duration: "停留時間: 2小時",
               mapQuery: "中部国際空港 第2ターミナル",
-              hint: "表定航班起飛約 13:20，提前2小時報到。",
-              transitToNext: { mode: "飛機 IT207", duration: "3 小時 35 分鐘", type: "flight", hideRouteBtn: true }
+              hint: "表定起飛約 13:20，提前 2 小時報到。",
+              transitToNext: { mode: "飛機 IT207", duration: "3 小時 35 分鐘", type: "blue", hideRouteBtn: true }
             },
             {
               time: "15:55",
@@ -1460,21 +1553,26 @@
     };
 
     const defaultChecklist = [
-      { id: "c1", category: "證件與票券", text: "護照（確認效期 6 個月以上）", checked: false },
-      { id: "c2", category: "證件與票券", text: "Visit Japan Web 入境 QR Code", checked: false },
-      { id: "c3", category: "證件與票券", text: "台灣身分證（可帶可不帶）", checked: false },
-      { id: "c4", category: "證件與票券", text: "交通卡（ICOCA）", checked: false },
-      { id: "c5", category: "冬季防寒保暖（白川鄉／高山／新穗高）", text: "羽絨外套（新穗高山頂常低於 -10°C）", checked: false },
-      { id: "c6", category: "冬季防寒保暖（白川鄉／高山／新穗高）", text: "發熱衣褲、毛帽、圍巾、防水手套、墨鏡", checked: false },
-      { id: "c7", category: "冬季防寒保暖（白川鄉／高山／新穗高）", text: "防滑防水鞋（搭簡易冰爪）", checked: false },
-      { id: "c8", category: "冬季防寒保暖（白川鄉／高山／新穗高）", text: "保濕乳液＆護唇膏", checked: false },
-      { id: "c9", category: "電子與日用", text: "日本網卡 / eSIM", checked: false },
-      { id: "c10", category: "電子與日用", text: "行動電源（必須放隨身行李，不可託運）、充電線、豆腐頭", checked: false },
-      { id: "c11", category: "電子與日用", text: "日幣現金 ＆ 海外信用卡", checked: false },
-      { id: "c12", category: "電子與日用", text: "隨身藥品（暈車藥、血壓藥、止痛藥等）", checked: false }
+      { id: "c1", category: "1. 證件與票券", text: "護照", checked: false },
+      { id: "c2", category: "1. 證件與票券", text: "Visit Japan Web 入境QRcode", checked: false },
+      { id: "c3", category: "1. 證件與票券", text: "台灣身分證(可帶可不帶)", checked: false },
+      { id: "c4", category: "1. 證件與票券", text: "ICOCA卡", checked: false },
+      { id: "c5", category: "2. 冬季防寒保暖(白川鄉/高山/新穗高)", text: "羽絨外套", checked: false },
+      { id: "c6", category: "2. 冬季防寒保暖(白川鄉/高山/新穗高)", text: "發熱衣褲、毛帽、圍巾、防水手套、墨鏡", checked: false },
+      { id: "c7", category: "2. 冬季防寒保暖(白川鄉/高山/新穗高)", text: "防水鞋 (搭配簡易冰爪 + 出發前噴防水噴霧)", checked: false },
+      { id: "c8", category: "2. 冬季防寒保暖(白川鄉/高山/新穗高)", text: "口罩", checked: false },
+      { id: "c9", category: "2. 冬季防寒保暖(白川鄉/高山/新穗高)", text: "保濕乳液 & 護唇膏", checked: false },
+      { id: "c10", category: "3. 電子與日用", text: "日本網卡 / eSIM", checked: false },
+      { id: "c11", category: "3. 電子與日用", text: "行動電源（必須放隨身行李，不可拖運）", checked: false },
+      { id: "c12", category: "3. 電子與日用", text: "充電線、豆腐頭（充電線建議使用USB-A的頭，巴士上才能使用）", checked: false },
+      { id: "c13", category: "3. 電子與日用", text: "日幣現金 & 海外信用卡", checked: false },
+      { id: "c14", category: "3. 電子與日用", text: "隨身藥品（暈車藥、血壓藥、止痛藥等）", checked: false },
+      { id: "c15", category: "3. 電子與日用", text: "酒精擦、濕紙巾、衛生紙", checked: false }
     ];
 
     const STORAGE_KEY = "nagoya_2026_checklist_v2";
+    const MOTION_STORAGE_KEY = "nagoya_2026_reduced_motion_v1";
+
     let checklist = JSON.parse(localStorage.getItem(STORAGE_KEY)) || defaultChecklist;
     let activeTab = "overview";
 
@@ -1492,26 +1590,59 @@
         travelmode = "walking";
       } else if (transitMode.includes("開車") || transitMode.includes("自駕")) {
         travelmode = "driving";
-      } else {
-        travelmode = "transit";
       }
       return `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(originQuery)}&destination=${encodeURIComponent(destQuery)}&travelmode=${travelmode}`;
+    }
+
+    function getTransitIcon(mode) {
+      if (mode.includes("飛機")) return "✈️";
+      if (mode.includes("巴士") || mode.includes("接駁車")) return "🚌";
+      if (mode.includes("地鐵") || mode.includes("名鐵")) return "🚃";
+      return "🚶";
+    }
+
+    function getDaySvg(type) {
+      if (type === "castle") {
+        return `
+          <svg class="day-banner-svg anim-float" viewBox="0 0 76 60" aria-hidden="true">
+            <rect x="20" y="34" width="36" height="18" fill="#FFFCF6" stroke="#3E3A39" stroke-width="3" />
+            <polygon points="14,34 38,20 62,34" fill="#F2A497" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round" />
+            <circle cx="38" cy="14" r="5" fill="#A8D3E6" stroke="#3E3A39" stroke-width="2.5" />
+          </svg>
+        `;
+      }
+      if (type === "village" || type === "mountain") {
+        return `
+          <svg class="day-banner-svg anim-sway" viewBox="0 0 76 60" aria-hidden="true">
+            <polygon points="10,52 38,16 66,52" fill="#A8D3E6" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round" />
+            <polygon points="22,52 38,32 54,52" fill="#F2A497" stroke="#3E3A39" stroke-width="2.5" stroke-linejoin="round" />
+          </svg>
+        `;
+      }
+      return `
+        <svg class="day-banner-svg anim-glide" viewBox="0 0 76 60" aria-hidden="true">
+          <rect x="12" y="22" width="52" height="22" rx="8" fill="#FFFCF6" stroke="#3E3A39" stroke-width="3" />
+          <rect x="20" y="27" width="12" height="8" rx="2" fill="#A8D3E6" stroke="#3E3A39" stroke-width="2" />
+          <rect x="40" y="27" width="12" height="8" rx="2" fill="#F2A497" stroke="#3E3A39" stroke-width="2" />
+          <circle cx="24" cy="47" r="5" fill="#F2A497" stroke="#3E3A39" stroke-width="2.5" />
+          <circle cx="52" cy="47" r="5" fill="#F2A497" stroke="#3E3A39" stroke-width="2.5" />
+        </svg>
+      `;
     }
 
     function renderTabs() {
       const navTabs = document.getElementById("navTabs");
       let html = `
         <button class="tab-btn ${activeTab === 'overview' ? 'active' : ''}" onclick="switchTab('overview')">
-          <span>行程總覽</span>
+          <span>總覽</span>
           <small>7天6夜</small>
         </button>
       `;
       tripData.days.forEach(d => {
-        const shortDate = d.date.slice(5);
         html += `
           <button class="tab-btn ${activeTab === d.dayNum ? 'active' : ''}" onclick="switchTab(${d.dayNum})">
             <span>Day ${d.dayNum}</span>
-            <small>${shortDate}</small>
+            <small>${d.date.slice(5)}</small>
           </button>
         `;
       });
@@ -1528,9 +1659,9 @@
     function renderOverview() {
       const flightsHtml = tripData.flights.map(f => `
         <li>
-          <div><span class="tag-pill green">${f.direction}</span> <strong>${f.flightNo}</strong></div>
+          <div><span class="tag-pill pink">${f.direction}</span> <strong>${f.flightNo}</strong></div>
           <div style="margin-top:4px;">${f.route}</div>
-          <div style="font-size:0.84rem; color:var(--text-secondary);">⏱ ${f.duration}</div>
+          <div style="font-size:0.84rem; color:var(--ink-muted);">⏱ ${f.duration}</div>
           <span class="subtle-hint">※ ${f.note}</span>
         </li>
       `).join("");
@@ -1539,10 +1670,10 @@
         <li>
           <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
             <div>
-              <span class="tag-pill amber">${h.nights}</span>
-              <div style="font-weight:600; margin-top:3px;">${h.name}</div>
+              <span class="tag-pill">${h.nights}</span>
+              <div style="font-weight:700; margin-top:4px;">${h.name}</div>
             </div>
-            <a href="${getMapUrl(h.mapQuery)}" target="_blank" rel="noopener noreferrer" class="map-btn" style="padding:3px 9px; font-size:0.75rem;">📍 地圖</a>
+            <a href="${getMapUrl(h.mapQuery)}" target="_blank" rel="noopener noreferrer" class="map-btn">📍 地圖</a>
           </div>
           <span class="subtle-hint">${h.note}</span>
         </li>
@@ -1550,9 +1681,9 @@
 
       const busHtml = tripData.reservedBuses.map(b => `
         <li>
-          <div><span class="tag-pill">${b.day}</span> <span class="tag-pill green">${b.status}</span></div>
-          <div style="font-weight:600; margin-top:3px;">${b.route}</div>
-          <div style="font-size:0.84rem; color:var(--text-secondary);">🕒 ${b.time}</div>
+          <div><span class="tag-pill blue">${b.day}</span> <span class="tag-pill pink">${b.status}</span></div>
+          <div style="font-weight:700; margin-top:4px;">${b.route}</div>
+          <div style="font-size:0.84rem; color:var(--ink-muted);">🕒 ${b.time}</div>
         </li>
       `).join("");
 
@@ -1568,10 +1699,10 @@
       `).join("");
 
       return `
-        <h2 class="section-title">每日行程速覽（點擊查看詳細時間表）</h2>
+        <h2 class="section-title">🗺️ 每日行程速覽（點擊進入當日行程）</h2>
         <div class="day-overview-list">${daysGridHtml}</div>
 
-        <h2 class="section-title">航班、住宿與已預訂交通</h2>
+        <h2 class="section-title">✈️ 航班、住宿與已預訂交通</h2>
         <div class="overview-grid">
           <div class="info-card">
             <h3>✈️ 航班資訊</h3>
@@ -1619,13 +1750,12 @@
           transitHtml = `
             <div class="transit-connector">
               <div class="transit-row">
-                <div class="transit-pill ${stop.transitToNext.type || ''}">
-                  <span>${getTransitIcon(stop.transitToNext.mode)} ${stop.transitToNext.mode}</span>
-                  <span>· ${stop.transitToNext.duration}</span>
-                </div>
+                <span class="transit-pill ${stop.transitToNext.type || ''}">
+                  ${getTransitIcon(stop.transitToNext.mode)} ${stop.transitToNext.mode} · ${stop.transitToNext.duration}
+                </span>
                 ${showRouteBtn ? `
                   <a href="${dirUrl}" target="_blank" rel="noopener noreferrer" class="route-dir-btn">
-                    🧭 路線導航（前往下一站）
+                    🧭路線導航（前往下一站）
                   </a>
                 ` : ""}
               </div>
@@ -1641,26 +1771,26 @@
                 <span class="stop-time">${stop.time}</span>
                 ${stop.duration ? `<span class="stop-duration">${stop.duration}</span>` : ""}
               </div>
-              <a href="${getMapUrl(stop.mapQuery, stop.placeId)}" target="_blank" rel="noopener noreferrer" class="map-btn">
+              <a href="${getMapUrl(stop.mapQuery)}" target="_blank" rel="noopener noreferrer" class="map-btn">
                 📍 查看地點
               </a>
             </div>
             <div class="stop-title">${stop.name}</div>
             ${stop.note ? `<div class="note-box">📌 備註：${stop.note}</div>` : ""}
             ${subSpotsHtml}
-            ${stop.hint ? `<span class="subtle-hint">💡 貼心提醒：${stop.hint}</span>` : ""}
+            ${stop.hint ? `<span class="subtle-hint">💡 提醒：${stop.hint}</span>` : ""}
           </div>
           ${transitHtml}
         `;
       }).join("");
 
       const prevBtn = dayNum > 1
-        ? `<button onclick="switchTab(${dayNum - 1})">← 上一天 (Day ${dayNum - 1})</button>`
-        : `<button onclick="switchTab('overview')">← 返回行程總覽</button>`;
+        ? `<button onclick="switchTab(${dayNum - 1})">← 前一天 (Day ${dayNum - 1})</button>`
+        : `<button onclick="switchTab('overview')">← 返回總覽</button>`;
 
       const nextBtn = dayNum < 7
         ? `<button onclick="switchTab(${dayNum + 1})">下一天 (Day ${dayNum + 1}) →</button>`
-        : `<button onclick="switchTab('overview')">完成行程 · 返回總覽</button>`;
+        : `<button onclick="switchTab('overview')">返回總覽</button>`;
 
       return `
         <div class="day-header-banner">
@@ -1668,9 +1798,8 @@
             <h2>Day ${day.dayNum} · ${day.date} (${day.weekday})</h2>
             <div class="route-sub">${day.route}</div>
           </div>
-          <span class="tag-pill green">共 ${day.stops.length} 個行程節點</span>
+          ${getDaySvg(day.svgType)}
         </div>
-
 
         <div class="timeline">
           ${timelineHtml}
@@ -1681,13 +1810,6 @@
           ${nextBtn}
         </div>
       `;
-    }
-
-    function getTransitIcon(mode) {
-      if (mode.includes("飛機")) return "✈️";
-      if (mode.includes("巴士") || mode.includes("接駁車")) return "🚌";
-      if (mode.includes("地鐵") || mode.includes("名鐵")) return "🚃";
-      return "🚶";
     }
 
     function renderChecklistSection() {
@@ -1715,8 +1837,8 @@
         <section class="checklist-card">
           <div class="checklist-header">
             <div>
-              <h2 class="section-title" style="margin-bottom:2px;">行前準備 / 必帶物品清單</h2>
-              <span style="font-size:0.82rem; color:var(--text-secondary);">勾選狀態會自動儲存於您的瀏覽器中（已完成 ${done} / ${total} 項 · ${percent}%）</span>
+              <h2 class="section-title" style="margin-bottom:4px;">✅ 行前準備 / 必帶物品清單</h2>
+              <span style="display:block; font-size:0.84rem; color:var(--ink-muted);">勾選狀態會自動儲存於瀏覽器中（已完成 ${done} / ${total} 項 · ${percent}%）</span>
             </div>
             <button class="btn-ghost" onclick="resetChecklist()">重置預設清單</button>
           </div>
@@ -1730,7 +1852,7 @@
           </div>
 
           <form class="add-item-form" onsubmit="addCustomItem(event)">
-            <input type="text" id="newItemInput" placeholder="新增自訂必帶物品（例如：常備感冒藥、化妝品...）" required />
+            <input type="text" id="newItemInput" placeholder="新增自訂必帶物品..." required />
             <button type="submit" class="btn-small">+ 新增</button>
           </form>
         </section>
@@ -1752,7 +1874,7 @@
       if (!text) return;
       checklist.push({
         id: "custom_" + Date.now(),
-        category: "自訂補充項目",
+        category: "4. 自訂補充項目",
         text,
         checked: false
       });
@@ -1768,6 +1890,26 @@
       }
     }
 
+    function applyMotionState(isReduced) {
+      document.body.classList.toggle("reduced-motion", isReduced);
+      const btn = document.getElementById("motionToggleBtn");
+      if (!btn) return;
+      if (isReduced) {
+        btn.textContent = "🫧 動態：減";
+        btn.classList.add("off");
+      } else {
+        btn.textContent = "✨ 動態：開";
+        btn.classList.remove("off");
+      }
+    }
+
+    function toggleReducedMotion() {
+      const current = document.body.classList.contains("reduced-motion");
+      const next = !current;
+      localStorage.setItem(MOTION_STORAGE_KEY, JSON.stringify(next));
+      applyMotionState(next);
+    }
+
     function renderContent() {
       const container = document.getElementById("appContent");
       if (activeTab === "overview") {
@@ -1776,6 +1918,10 @@
         container.innerHTML = renderDayDetail(activeTab);
       }
     }
+
+    const savedMotion = JSON.parse(localStorage.getItem(MOTION_STORAGE_KEY));
+    const systemReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    applyMotionState(savedMotion !== null ? savedMotion : systemReduced);
 
     renderTabs();
     renderContent();
