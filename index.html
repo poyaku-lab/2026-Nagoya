@@ -1659,7 +1659,7 @@
       // ==================== 【旅程 B 開始：請在這裡改為你的新旅程（複製此區塊即可新增旅程 C）】 ====================
       {
         id: "next_trip_template",
-        tabLabel: "✈️ 2027 京阪",
+        tabLabel: "🌸 2027 京阪",
         badge: "CHERRY BLOSSOMS · 2027",
         title: "京阪 6日遊",
         dateRange: "2027/04/06 (二) — 2027/04/11 (日)",
@@ -1713,7 +1713,7 @@
                 note: "在 HTML 檔案的 trips 陣列中新增或修改資料即可。"
               }
             ]
-          },
+          },          
           {
             dayNum: 2,
             date: "2027/04/07",
@@ -1739,7 +1739,7 @@
               }
             ]
           },
-              {
+          {
             dayNum: 3,
             date: "2027/04/08",
             weekday: "週四",
@@ -2106,14 +2106,14 @@
       renderTabs();
       renderContent();
 
-      // 切換到某一天時，直接定位至該天第一個行程；總覽則定位至日期導覽列
+      // 切換到某一天時，定位至該天的 Day 小 Banner；總覽則定位至日期導覽列
       requestAnimationFrame(() => {
         const navWrapper = document.querySelector(".nav-wrapper");
         if (typeof tabId === "number") {
-          const firstStop = document.getElementById("first-stop-card");
-          if (firstStop) {
+          const dayBanner = document.querySelector(".day-header-banner");
+          if (dayBanner) {
             const navHeight = navWrapper ? navWrapper.offsetHeight : 0;
-            const targetTop = firstStop.getBoundingClientRect().top + window.scrollY - navHeight - 12;
+            const targetTop = dayBanner.getBoundingClientRect().top + window.scrollY - navHeight - 8;
             window.scrollTo({ top: Math.max(0, targetTop), behavior: "smooth" });
             return;
           }
