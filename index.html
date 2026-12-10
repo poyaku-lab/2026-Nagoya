@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>名古屋・白川鄉・高山 7天6夜冬日紀行 (2026/12/23 - 12/29)</title>
+  <title>我的旅遊日誌 · 7天6夜與更多旅程</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
@@ -16,13 +16,16 @@
       --bg-soft-blue: #EAF5FA;
       --ink: #534D4C;
       --ink-muted: #6E6562;
+      --border-color: #534D4C;
       --pink: #F2A497;
       --yellow: #F5D58A;
       --blue: #A8D3E6;
       --border-w: 1.5px;
+      --btn-border-w: 1.5px;
       --radius-xl: 28px;
       --radius-lg: 22px;
       --radius-md: 16px;
+      --radius-card: 8px;
       --radius-pill: 999px;
       --anim-speed: 1;
     }
@@ -85,11 +88,65 @@
       transform-origin: center;
     }
 
+    /* 最外層：多趟旅遊切換頁籤列 */
+    .trip-switcher-bar {
+      background-color: var(--bg-soft-blue);
+      border-bottom: var(--border-w) solid var(--ink);
+      padding: 10px 16px;
+    }
+
+    .trip-switcher-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .trip-switcher-inner::-webkit-scrollbar {
+      display: none;
+    }
+
+    .trip-switcher-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .trip-tab-btn {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 15px;
+      border-radius: var(--radius-pill);
+      border: var(--border-w) solid var(--ink);
+      background-color: var(--bg-paper);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .trip-tab-btn:hover {
+      background-color: var(--bg-soft-yellow);
+    }
+
+    .trip-tab-btn.active {
+      background-color: var(--yellow);
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
     /* 首頁插圖區 */
     .hero {
       background-color: var(--bg-paper);
       border-bottom: var(--border-w) solid var(--ink);
-      padding: 28px 18px 26px;
+      padding: 24px 18px 24px;
       text-align: center;
     }
 
@@ -141,7 +198,7 @@
       gap: 12px;
     }
 
-    /* 頂部 總覽 + Day 1 ~ Day 7 分頁列 */
+    /* 頂部 總覽 + Day 1 ~ Day N 分頁列 */
     .nav-wrapper {
       position: sticky;
       top: 0;
@@ -477,11 +534,11 @@
     }
 
     .stop-ticket {
-      display: block; 
-      margin-top: 6px; 
-      font-size: 0.84rem; 
-      color: var(--ink); 
-      font-weight: 500;      
+      display: block;
+      margin-top: 6px;
+      font-size: 0.84rem;
+      color: var(--ink);
+      font-weight: 500;
     }
 
     .map-btn {
@@ -560,7 +617,7 @@
       color: var(--ink-muted);
     }
 
-    /* 站點間移動方式（輕量呈現，不包大框） */
+    /* 站點間移動方式 */
     .transit-connector {
       padding: 16px 4px 16px 8px;
       display: flex;
@@ -784,57 +841,16 @@
 </head>
 <body>
 
-  <header class="hero">
-    <div class="hero-inner">
-      <div class="hero-svg-wrap">
-        <svg class="hero-svg" viewBox="0 0 520 195" role="img" aria-label="名古屋城、合掌村、電車與冬日山景繪本插圖">
-          <!-- 水色冬山 -->
-          <polygon points="24,148 118,62 212,148" fill="#A8D3E6" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round" />
-          <polygon points="118,62 142,86 126,92 118,84 108,92 94,86" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2.5" stroke-linejoin="round" />
+  <!-- 最外層：多趟旅遊切換頁籤 -->
+  <div class="trip-switcher-bar" aria-label="選擇旅遊行程">
+    <div class="trip-switcher-inner" id="tripSwitcher"></div>
+  </div>
 
-          <!-- 珊瑚粉合掌村小屋 -->
-          <g class="anim-sway">
-            <polygon points="56,148 100,98 144,148" fill="#F2A497" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round" />
-            <rect x="74" y="126" width="52" height="22" fill="#FFFCF6" stroke="#3E3A39" stroke-width="3" />
-            <rect x="95" y="132" width="10" height="16" fill="#F6D27A" stroke="#3E3A39" stroke-width="2.5" />
-          </g>
+  <!-- 首頁插圖與標題區（隨所選旅遊動態切換） -->
+  <header class="hero" id="heroSection"></header>
 
-          <!-- 名古屋城地標 -->
-          <g class="anim-float">
-            <rect x="224" y="112" width="72" height="36" fill="#FFFCF6" stroke="#3E3A39" stroke-width="3" />
-            <polygon points="212,112 260,88 308,112" fill="#F2A497" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round" />
-            <rect x="238" y="76" width="44" height="13" fill="#FFFCF6" stroke="#3E3A39" stroke-width="3" />
-            <polygon points="230,76 260,55 290,76" fill="#F2A497" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round" />
-            <circle cx="260" cy="48" r="6" fill="#F6D27A" stroke="#3E3A39" stroke-width="2.5" />
-          </g>
-
-          <!-- 山吹黃電車交通工具 -->
-          <g class="anim-glide">
-            <rect x="336" y="110" width="124" height="38" rx="14" fill="#F6D27A" stroke="#3E3A39" stroke-width="3" />
-            <rect x="348" y="118" width="24" height="13" rx="4" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2.5" />
-            <rect x="380" y="118" width="24" height="13" rx="4" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2.5" />
-            <rect x="412" y="118" width="24" height="13" rx="4" fill="#A8D3E6" stroke="#3E3A39" stroke-width="2.5" />
-            <circle cx="364" cy="151" r="8.5" fill="#FFFCF6" stroke="#3E3A39" stroke-width="3" />
-            <circle cx="432" cy="151" r="8.5" fill="#FFFCF6" stroke="#3E3A39" stroke-width="3" />
-          </g>
-
-          <!-- 地面與裝飾 -->
-          <circle cx="480" cy="42" r="11" fill="#F2A497" stroke="#3E3A39" stroke-width="3" class="anim-float" />
-          <circle cx="452" cy="70" r="6" fill="#A8D3E6" stroke="#3E3A39" stroke-width="2.5" />
-          <path d="M 16 155 Q 140 148 260 155 T 504 155" fill="none" stroke="#3E3A39" stroke-width="3" stroke-linecap="round" />
-        </svg>
-      </div>
-
-      <div class="hero-badge">WINTER TRIP · 2026</div>
-      <h1>名古屋 7日遊</h1>
-      <div class="hero-meta">
-        <span>📅 2026/12/23 (三) — 2026/12/29 (二)</span>
-        <span>📍 名古屋 · 犬山 · 白川鄉 · 高山 · 新穗高</span>
-      </div>
-    </div>
-  </header>
-
-  <nav class="nav-wrapper" aria-label="行程分頁">
+  <!-- 單趟旅遊內的 總覽 + Day 1 ~ Day N 導覽列 -->
+  <nav class="nav-wrapper" aria-label="每日行程分頁">
     <div class="nav-bar">
       <div class="nav-tabs" id="navTabs"></div>
       <button type="button" id="motionToggleBtn" class="motion-btn" onclick="toggleReducedMotion()">
@@ -849,790 +865,1037 @@
     const SANCO_MAIN_NAME = "三交イン名古屋新幹線口 本館";
     const SANCO_MAIN_QUERY = "Sanco Inn Nagoya Shinkansenguchi, 7-23 Tsubakicho, Nakamura Ward, Nagoya, Aichi 453-0015";
 
-    const tripData = {
-      flights: [
-        {
-          direction: "去程 · Day 1 (2026/12/23)",
-          flightNo: "台灣虎航 IT206",
-          route: "桃園機場第一航廈 (06:45 報到/停留2小時) → 中部國際機場 (12:40)",
-          duration: "飛行時間 2 小時 55 分鐘",
-          note: "起飛約 08:45，日本時間 12:40 抵達中部國際機場；抵達後需搭乘接駁車至第一航廈轉乘名鐵特急。"
-        },
-        {
-          direction: "回程 · Day 7 (2026/12/29)",
-          flightNo: "台灣虎航 IT207",
-          route: "名古屋中部國際機場第二航廈 (11:20 報到/停留2小時) → 桃園機場第一航廈 (15:55)",
-          duration: "飛行時間 3 小時 35 分鐘",
-          note: "起飛約 13:20，台灣時間 15:55 抵達桃園第一航廈。"
-        }
-      ],
-      accommodations: [
-        {
-          nights: "Day 1 - 2 (12/23 - 12/25，共 2 晚)",
-          name: SANCO_MAIN_NAME,
-          mapQuery: SANCO_MAIN_QUERY,
-          note: "位於名古屋車站新幹線口附近，方便往返機場與名鐵巴士中心。"
-        },
-        {
-          nights: "Day 3 (12/25 - 12/26，共 1 晚)",
-          name: "糸守 (Itomori)",
-          mapQuery: "糸守 高山",
-          note: "位於高山市區，距離高山濃飛巴士中心步行約 8 分鐘。"
-        },
-        {
-          nights: "Day 4 (12/26 - 12/27，共 1 晚)",
-          name: "BEYOND HOTEL Takayama 1st",
-          mapQuery: "BEYOND HOTEL Takayama 1st",
-          note: "位於高山市區，鄰近宮川朝市步行約 10 分鐘。"
-        },
-        {
-          nights: "Day 5 - 6 (12/27 - 12/29，共 2 晚)",
-          name: SANCO_MAIN_NAME,
-          mapQuery: SANCO_MAIN_QUERY,
-          note: "從高山返回名古屋後再次入住。"
-        }
-      ],
-      reservedBuses: [
-        { day: "Day 3 (12/25)", route: "名鐵巴士中心 → 白川鄉", time: "07:50 - 10:32 (2小時42分鐘)", status: "巴士已預訂" },
-        { day: "Day 3 (12/25)", route: "白川鄉 → 高山濃飛巴士中心", time: "16:35 - 17:25 (50分鐘)", status: "巴士已預訂" },
-        { day: "Day 5 (12/27)", route: "高山濃飛巴士中心 → 名古屋車站", time: "17:00 - 19:35 (2小時38分鐘)", status: "巴士已預約" }
-      ],
-      days: [
-        {
-          dayNum: 1,
-          date: "2026/12/23",
-          weekday: "週三",
-          route: "台灣 → 名古屋",
-          highlights: "抵達名古屋、熱田神宮、熱田蓬萊軒鰻魚飯、Sky Promenade 夜景",
-          svgType: "unagi",
-          stops: [
-            {
-              time: "06:45",
-              name: "桃園機場第一航廈",
-              duration: "停留: 2小時",
-              mapQuery: "桃園國際機場第一航廈",
-              hint: "表定起飛約 08:45，提前2小時報到（台日有 1 小時時差）。",
-              transitToNext: { mode: "飛機 IT206", duration: "2 小時 55 分鐘", type: "blue", hideRouteBtn: true }
-            },
-            {
-              time: "12:40",
-              name: "中部國際機場",
-              duration: "停留:1小時20分",
-              mapQuery: "中部国際空港駅",
-              hint: "肚子餓可先至超商簡單解決。",
-              subSpots: [
-                { name: "Lawson S 波音博物館", query: "ローソン S FLIGHT OF DREAMS店" }
-            ],
-              transitToNext: {
-                mode: "名鐵特急",
-                duration: "38 分鐘",
-                note: "搭乘接駁車至一航轉名鐵特急"
+    /* =====================================================================
+       多趟旅遊資料庫（trips 陣列）
+       未來要新增其他旅遊時，只需複製其中一個物件貼到 trips 陣列中並修改內容即可！
+       ===================================================================== */
+    const trips = [
+      // ==================== 【旅程 A 開始：2026 名古屋冬日遊】 ====================
+      {
+        id: "nagoya_2026",
+        tabLabel: "🏯 2026 名古屋",
+        badge: "WINTER TRIP · 2026",
+        title: "名古屋 7日遊",
+        dateRange: "2026/12/23 (三) — 2026/12/29 (二)",
+        locations: "名古屋 · 犬山 · 白川鄉 · 高山 · 新穗高",
+        heroTheme: "nagoya",
+        flights: [
+          {
+            direction: "去程 · Day 1 (2026/12/23)",
+            flightNo: "台灣虎航 IT206",
+            route: "桃園機場第一航廈 (06:45 報到/停留2小時) → 中部國際機場 (12:40)",
+            duration: "飛行時間 2 小時 55 分鐘",
+            note: "起飛約 08:45，日本時間 12:40 抵達中部國際機場；抵達後需搭乘接駁車至第一航廈轉乘名鐵特急。"
+          },
+          {
+            direction: "回程 · Day 7 (2026/12/29)",
+            flightNo: "台灣虎航 IT207",
+            route: "名古屋中部國際機場第二航廈 (11:20 報到/停留2小時) → 桃園機場第一航廈 (15:55)",
+            duration: "飛行時間 3 小時 35 分鐘",
+            note: "起飛約 13:20，台灣時間 15:55 抵達桃園第一航廈。"
+          }
+        ],
+        accommodations: [
+          {
+            nights: "Day 1 - 2 (12/23 - 12/25，共 2 晚)",
+            name: SANCO_MAIN_NAME,
+            mapQuery: SANCO_MAIN_QUERY,
+            note: "位於名古屋車站新幹線口附近，方便往返機場與名鐵巴士中心。"
+          },
+          {
+            nights: "Day 3 (12/25 - 12/26，共 1 晚)",
+            name: "糸守 (Itomori)",
+            mapQuery: "糸守 高山",
+            note: "位於高山市區，距離高山濃飛巴士中心步行約 8 分鐘。"
+          },
+          {
+            nights: "Day 4 (12/26 - 12/27，共 1 晚)",
+            name: "BEYOND HOTEL Takayama 1st",
+            mapQuery: "BEYOND HOTEL Takayama 1st",
+            note: "位於高山市區，鄰近宮川朝市步行約 10 分鐘。"
+          },
+          {
+            nights: "Day 5 - 6 (12/27 - 12/29，共 2 晚)",
+            name: SANCO_MAIN_NAME,
+            mapQuery: SANCO_MAIN_QUERY,
+            note: "從高山返回名古屋後再次入住。"
+          }
+        ],
+        reservedBuses: [
+          { day: "Day 3 (12/25)", route: "名鐵巴士中心 → 白川鄉", time: "07:50 - 10:32 (2小時42分鐘)", status: "巴士已預訂" },
+          { day: "Day 3 (12/25)", route: "白川鄉 → 高山濃飛巴士中心", time: "16:35 - 17:25 (50分鐘)", status: "巴士已預訂" },
+          { day: "Day 5 (12/27)", route: "高山濃飛巴士中心 → 名古屋車站", time: "17:00 - 19:35 (2小時38分鐘)", status: "巴士已預約" }
+        ],
+        defaultChecklist: [
+          { id: "c1", category: "1. 證件與票券", text: "護照", checked: false },
+          { id: "c2", category: "1. 證件與票券", text: "Visit Japan Web 入境QRcode", checked: false },
+          { id: "c3", category: "1. 證件與票券", text: "台灣身分證(可帶可不帶)", checked: false },
+          { id: "c4", category: "1. 證件與票券", text: "ICOCA卡", checked: false },
+          { id: "c5", category: "2. 冬季防寒保暖(白川鄉/高山/新穗高)", text: "羽絨外套", checked: false },
+          { id: "c6", category: "2. 冬季防寒保暖(白川鄉/高山/新穗高)", text: "發熱衣褲、毛帽、圍巾、防水手套、墨鏡", checked: false },
+          { id: "c7", category: "2. 冬季防寒保暖(白川鄉/高山/新穗高)", text: "防水鞋 (搭配簡易冰爪 + 出發前噴防水噴霧)", checked: false },
+          { id: "c8", category: "2. 冬季防寒保暖(白川鄉/高山/新穗高)", text: "口罩", checked: false },
+          { id: "c9", category: "2. 冬季防寒保暖(白川鄉/高山/新穗高)", text: "保濕乳液 & 護唇膏", checked: false },
+          { id: "c10", category: "3. 電子與日用", text: "日本網卡 / eSIM", checked: false },
+          { id: "c11", category: "3. 電子與日用", text: "行動電源（必須放隨身行李，不可拖運）", checked: false },
+          { id: "c12", category: "3. 電子與日用", text: "充電線、豆腐頭（充電線建議使用USB-A的頭，巴士上才能使用）", checked: false },
+          { id: "c13", category: "3. 電子與日用", text: "日幣現金 & 海外信用卡", checked: false },
+          { id: "c14", category: "3. 電子與日用", text: "隨身藥品（暈車藥、血壓藥、止痛藥等）", checked: false },
+          { id: "c15", category: "3. 電子與日用", text: "酒精擦、濕紙巾、衛生紙", checked: false }
+        ],
+        days: [
+          {
+            dayNum: 1,
+            date: "2026/12/23",
+            weekday: "週三",
+            route: "台灣 → 名古屋",
+            highlights: "抵達名古屋、熱田神宮、熱田蓬萊軒鰻魚飯、Sky Promenade 夜景",
+            svgType: "unagi",
+            stops: [
+              {
+                time: "06:45",
+                name: "桃園機場第一航廈",
+                duration: "停留: 2小時",
+                mapQuery: "桃園國際機場第一航廈",
+                hint: "表定起飛約 08:45，提前2小時報到（台日有 1 小時時差）。",
+                transitToNext: { mode: "飛機 IT206", duration: "2 小時 55 分鐘", type: "blue", hideRouteBtn: true }
+              },
+              {
+                time: "12:40",
+                name: "中部國際機場",
+                duration: "停留:1小時20分",
+                mapQuery: "中部国際空港駅",
+                hint: "肚子餓可先至超商簡單解決。",
+                subSpots: [
+                  { name: "Lawson S 波音博物館", query: "ローソン S FLIGHT OF DREAMS店" }
+                ],
+                transitToNext: {
+                  mode: "名鐵特急",
+                  duration: "38 分鐘",
+                  note: "搭乘接駁車至一航轉名鐵特急"
+                }
+              },
+              {
+                time: "14:38",
+                name: "神宮前駅",
+                duration: "停留: 30分鐘",
+                mapQuery: "神宮前駅",
+                note: "寄放行李",
+                transitToNext: { mode: "步行", duration: "18 分鐘" }
+              },
+              {
+                time: "15:25",
+                name: "熱田神宮",
+                duration: "停留: 1小時",
+                mapQuery: "熱田神宮",
+                transitToNext: { mode: "步行", duration: "11 分鐘" }
+              },
+              {
+                time: "16:37",
+                name: "熱田蓬萊軒 神宮店",
+                duration: "停留: 15分鐘",
+                mapQuery: "あつた蓬莱軒 神宮店",
+                hint: "領號碼牌。營業時間： 16:30–20:30。",
+                transitToNext: { mode: "步行", duration: "12 分鐘" }
+              },
+              {
+                time: "17:03",
+                name: "熱田神宮",
+                duration: "停留: 1小時",
+                mapQuery: "熱田神宮",
+                note: "周邊等候，可先購入仙貝旅程吃。",
+                subSpots: [
+                  { name: "蝦仙貝之里 神宮店", query: "えびせんべいの里 あつたnagAya店", hours: "10:00–18:00" }
+                ],
+                transitToNext: { mode: "步行", duration: "11 分鐘" }
+              },
+              {
+                time: "18:14",
+                name: "熱田蓬萊軒 神宮店",
+                duration: "停留:1小時30分",
+                mapQuery: "あつた蓬莱軒 神宮店",
+                transitToNext: {
+                  mode: "地鐵",
+                  duration: "28 分鐘",
+                  note: "領行李後搭車（別忘了先回神宮前站取回寄放行李）"
+                }
+              },
+              {
+                time: "20:12",
+                name: SANCO_MAIN_NAME,
+                duration: "停留: 30分鐘",
+                mapQuery: SANCO_MAIN_QUERY,
+                hint: "飯店 check in，休息後去看夜景",
+                transitToNext: { mode: "步行", duration: "10 分鐘" }
+              },
+              {
+                time: "20:52",
+                name: "Sky Promenade 空中長廊",
+                duration: "停留: 1小時",
+                mapQuery: "スカイプロムナード ミッドランドスクエア",
+                hint: "位於 Midland Square 44-46F，請留意冬季最終入場時間（通常為 21:30）。",
+                ticket: "門票 ￥1000",
+                transitToNext: { mode: "步行", duration: "10 分鐘" }
+              },
+              {
+                time: "22:02",
+                name: SANCO_MAIN_NAME,
+                duration: "返回住宿",
+                mapQuery: SANCO_MAIN_QUERY
               }
-            },
-            {
-              time: "14:38",
-              name: "神宮前駅",
-              duration: "停留: 30分鐘",
-              mapQuery: "神宮前駅",
-              note: "寄放行李",
-              transitToNext: { mode: "步行", duration: "18 分鐘" }
-            },
-            {
-              time: "15:25",
-              name: "熱田神宮",
-              duration: "停留: 1小時",
-              mapQuery: "熱田神宮",
-              transitToNext: { mode: "步行", duration: "11 分鐘" }
-            },
-            {
-              time: "16:37",
-              name: "熱田蓬萊軒 神宮店",
-              duration: "停留: 15分鐘",
-              mapQuery: "あつた蓬莱軒 神宮店",
-              hint: "領號碼牌。營業時間： 16:30–20:30。",
-              transitToNext: { mode: "步行", duration: "12 分鐘" }
-            },
-            {
-              time: "17:03",
-              name: "熱田神宮",
-              duration: "停留: 1小時",
-              mapQuery: "熱田神宮",
-              note: "周邊等候，可先購入仙貝旅程吃。",
-              subSpots: [
-                { name: "蝦仙貝之里 神宮店", query: "えびせんべいの里 あつたnagAya店", hours: "10:00–18:00" }
-              ],
-              transitToNext: { mode: "步行", duration: "11 分鐘" }
-            },
-            {
-              time: "18:14",
-              name: "熱田蓬萊軒 神宮店",
-              duration: "停留:1小時30分",
-              mapQuery: "あつた蓬莱軒 神宮店",
-              transitToNext: {
-                mode: "地鐵",
-                duration: "28 分鐘",
-                hint: "領行李後搭車（別忘了先回神宮前站取回寄放行李）"
+            ]
+          },
+          {
+            dayNum: 2,
+            date: "2026/12/24",
+            weekday: "週四",
+            route: "名古屋 → 犬山市 → 大須",
+            highlights: "犬山城、三光稻荷神社、犬山城下町、大須散策、聖誕樹、風來坊雞翅",
+            svgType: "inuyama",
+            stops: [
+              {
+                time: "08:20",
+                name: SANCO_MAIN_NAME,
+                mapQuery: SANCO_MAIN_QUERY,
+                transitToNext: { mode: "地鐵（含名鐵犬山線）", duration: "45 分鐘", note: "購買「犬山城下町套票￥1950」" }
+              },
+              {
+                time: "09:05",
+                name: "木曽川遊歩道",
+                mapQuery: "木曽川遊歩道 犬山",
+                transitToNext: { mode: "步行", duration: "16 分鐘" }
+              },
+              {
+                time: "09:20",
+                name: "犬山城",
+                duration: "停留: 1小時",
+                mapQuery: "犬山城",
+                transitToNext: { mode: "步行", duration: "3 分鐘" }
+              },
+              {
+                time: "10:23",
+                name: "針綱神社",
+                duration: "停留: 30分鐘",
+                mapQuery: "針綱神社",
+                transitToNext: { mode: "步行", duration: "2 分鐘" }
+              },
+              {
+                time: "10:54",
+                name: "三光稻荷神社",
+                duration: "停留: 30分鐘",
+                mapQuery: "三光稲荷神社",
+                transitToNext: { mode: "步行", duration: "17 分鐘" }
+              },
+              {
+                time: "11:41",
+                name: "角屋",
+                duration: "停留:1小時30分",
+                mapQuery: "角屋 犬山",
+                hint: "味噌豬排咖哩！",
+                transitToNext: { mode: "步行", duration: "12 分鐘" }
+              },
+              {
+                time: "13:23",
+                name: "犬山城下町",
+                duration: "停留:1小時30分",
+                mapQuery: "犬山城下町",
+                subSpots: [
+                  { name: "犬山城下町 昭和橫丁", query: "犬山城下町 昭和橫丁" },
+                  { name: "Inuyama975cafe", query: "Inuyama975cafe" },
+                  { name: "本町茶寮", query: "本町茶寮" }
+                ],
+                transitToNext: { mode: "步行", duration: "13 分鐘" }
+              },
+              {
+                time: "15:06",
+                name: "犬山站",
+                mapQuery: "犬山駅",
+                transitToNext: { mode: "地鐵（名鐵犬山線）", duration: "36 分鐘" }
+              },
+              {
+                time: "15:42",
+                name: "名鐵名古屋",
+                duration: "停留: 33分鐘",
+                mapQuery: "名鉄名古屋駅",
+                note: "17:00前一定要到矢場町車站！",
+                subSpots: [
+                  { name: "艾許奶油 Échiré Nagoya", query: "エシレ・パティスリー オ ブール ジェイアール名古屋タカシマヤ店" },
+                  { name: "Piyorin Shop 小雞蛋糕", query: "ぴよりんshop" },
+                  { name: "UNIQLO 名古屋店", query: "UNIQLO 名古屋店" }
+                ],
+                transitToNext: { mode: "地鐵", duration: "20 分鐘" }
+              },
+              {
+                time: "16:35",
+                name: "矢場町散策（大須・矢場町自由逛街）",
+                duration: "自由活動至 20:00",
+                mapQuery: "矢場町駅",
+                hint: "20:00至「矢場町駅」集合",
+                subSpots: [
+                  { name: "コンパル 大須本店 (炸蝦三明治)", query: "コンパル 大須本店" },
+                  { name: "矢場丼 矢場町本店", query: "矢場とん 矢場町本店" },
+                  { name: "Nagoya Zero Gate", query: "名古屋ゼロゲート" },
+                  { name: "名古屋PARCO", query: "名古屋PARCO" }
+                ],
+                transitToNext: { mode: "步行", duration: "約 4 分鐘（自 矢場町站 一同前往）" }
+              },
+              {
+                time: "20:00",
+                name: "エディオン久屋広場（久屋広場）",
+                duration: "停留: 40分鐘",
+                mapQuery: "エディオン久屋広場",
+                note: "⚠️ 需留意只營業到 21:00",
+                transitToNext: { mode: "地鐵", duration: "約 20 分鐘" }
+              },
+              {
+                time: "21:00",
+                name: "大名古屋大廈 空中花園",
+                duration: "停留: 30分鐘",
+                mapQuery: "大名古屋ビルヂング スカイガーデン",
+                hint: "位於大名古屋大廈 5F 看聖誕燈飾",
+                note: "⚠️ 需留意只營業到 23:00",
+                transitToNext: {
+                  mode: "步行",
+                  duration: "約 6 分鐘",
+                  note: "離開空中花園後前往外帶雞翅"
+                }
+              },
+              {
+                time: "21:46",
+                name: "風來坊 名駅新幹線口店",
+                mapQuery: "風來坊 名駅新幹線口店",
+                note: "雞翅外帶回飯店即可",
+                transitToNext: { mode: "步行", duration: "約 2 分鐘" }
+              },
+              {
+                time: "22:00",
+                name: SANCO_MAIN_NAME,
+                duration: "返回住宿",
+                mapQuery: SANCO_MAIN_QUERY
               }
-            },
-            {
-              time: "20:12",
-              name: SANCO_MAIN_NAME,
-              duration: "停留: 30分鐘",
-              mapQuery: SANCO_MAIN_QUERY,
-              hint: "飯店 check in，休息後去看夜景",
-              transitToNext: { mode: "步行", duration: "10 分鐘" }
-            },
-            {
-              time: "20:52",
-              name: "Sky Promenade 空中長廊",
-              duration: "停留: 1小時",
-              mapQuery: "スカイプロムナード ミッドランドスクエア",
-              hint: "位於 Midland Square 44-46F，請留意冬季最終入場時間（通常為 21:30）。",
-              transitToNext: { mode: "步行", duration: "10 分鐘" }
-            },
-            {
-              time: "22:02",
-              name: SANCO_MAIN_NAME,
-              duration: "返回住宿",
-              mapQuery: SANCO_MAIN_QUERY
-            }
-          ]
-        },
-        {
-          dayNum: 2,
-          date: "2026/12/24",
-          weekday: "週四",
-          route: "名古屋 → 犬山市 → 大須",
-          highlights: "犬山城、三光稻荷神社、犬山城下町、大須散策、聖誕樹、風來坊雞翅",
-          svgType: "inuyama",
-          stops: [
-            {
-              time: "08:20",
-              name: SANCO_MAIN_NAME,
-              mapQuery: SANCO_MAIN_QUERY,
-              transitToNext: { mode: "地鐵（含名鐵犬山線）", duration: "45 分鐘", note: "購買「犬山城下町套票￥1950」"}
-            },
-            {
-              time: "09:05",
-              name: "木曽川遊歩道",
-              mapQuery: "木曽川遊歩道 犬山",
-              transitToNext: { mode: "步行", duration: "16 分鐘" }
-            },
-            {
-              time: "09:20",
-              name: "犬山城",
-              duration: "停留: 1小時",
-              mapQuery: "犬山城",
-              transitToNext: { mode: "步行", duration: "3 分鐘" }
-            },
-            {
-              time: "10:23",
-              name: "針綱神社",
-              duration: "停留: 30分鐘",
-              mapQuery: "針綱神社",
-              transitToNext: { mode: "步行", duration: "2 分鐘" }
-            },
-            {
-              time: "10:54",
-              name: "三光稻荷神社",
-              duration: "停留: 30分鐘",
-              mapQuery: "三光稲荷神社",
-              transitToNext: { mode: "步行", duration: "17 分鐘" }
-            },
-            {
-              time: "11:41",
-              name: "角屋",
-              duration: "停留:1小時30分",
-              mapQuery: "角屋 犬山",
-              hint: "味噌豬排咖哩！",
-              transitToNext: { mode: "步行", duration: "12 分鐘" }
-            },
-                        {
-              time: "13:23",
-              name: "犬山城下町",
-              duration: "停留:1小時30分",
-              mapQuery: "犬山城下町",
-              subSpots: [
-                { name: "犬山城下町 昭和橫丁", query: "犬山城下町 昭和橫丁" },
-                { name: "Inuyama975cafe", query: "Inuyama975cafe" },
-                { name: "本町茶寮", query: "本町茶寮" }
-              ],
-              transitToNext: { mode: "步行", duration: "13 分鐘" }
-            },
-            {
-              time: "15:06",
-              name: "犬山站",
-              mapQuery: "犬山駅",
-              transitToNext: { mode: "地鐵（名鐵犬山線）", duration: "36 分鐘" }
-            },
-            {
-              time: "15:42",
-              name: "名鐵名古屋",
-              duration: "停留: 33分鐘",
-              mapQuery: "名鉄名古屋駅",
-              note: "17:00前一定要到矢場町車站！",
-              subSpots: [
-                { name: "艾許奶油 Échiré Nagoya", query: "エシレ・パティスリー オ ブール ジェイアール名古屋タカシマヤ店" },
-                { name: "Piyorin Shop 小雞蛋糕", query: "ぴよりんshop" }
-              ],
-              transitToNext: { mode: "地鐵", duration: "20 分鐘" }
-            },
-            {
-              time: "16:35",
-              name: "矢場町散策（大須・矢場町自由逛街）",
-              duration: "自由活動至 20:00",
-              mapQuery: "矢場町駅",
-              hint: "20:00至「矢場町駅」集合",
-              subSpots: [
-                { name: "コンパル 大須本店 (炸蝦三明治)", query: "コンパル 大須本店" },
-                { name: "矢場丼 矢場町本店", query: "矢場とん 矢場町本店" },
-                { name: "Nagoya Zero Gate", query: "名古屋ゼロゲート" },
-                { name: "名古屋PARCO", query: "名古屋PARCO" }
-              ],
-              transitToNext: { mode: "步行", duration: "約 4 分鐘（自 矢場町站 一同前往）" }
-            },
-            {
-              time: "20:00",
-              name: "エディオン久屋広場（久屋広場）",
-              duration: "停留: 40分鐘",
-              mapQuery: "エディオン久屋広場",
-              note: "⚠️ 需留意只營業到 21:00",
-              transitToNext: { mode: "地鐵", duration: "約 20 分鐘" }
-            },
-            {
-              time: "21:00",
-              name: "大名古屋大廈 空中花園",
-              duration: "停留: 30分鐘",
-              mapQuery: "大名古屋ビルヂング スカイガーデン",
-              hint: "位於大名古屋大廈 5F 看聖誕燈飾",
-              note: "⚠️ 需留意只營業到 23:00",
-              transitToNext: {
-                mode: "步行",
-                duration: "約 6 分鐘",
-                note: "離開空中花園後前往外帶雞翅"
+            ]
+          },
+          {
+            dayNum: 3,
+            date: "2026/12/25",
+            weekday: "週五",
+            route: "名古屋 → 白川鄉 → 高山市",
+            highlights: "天守閣展望台、合掌村散策、入住高山",
+            svgType: "village",
+            stops: [
+              {
+                time: "07:20",
+                name: SANCO_MAIN_NAME,
+                duration: "退房、寄放行李",
+                mapQuery: SANCO_MAIN_QUERY,
+                hint: "因需移動至高山，攜帶輕便行李即可。",
+                transitToNext: { mode: "步行", duration: "20 分鐘" }
+              },
+              {
+                time: "07:39",
+                name: "名鐵巴士中心",
+                duration: "停留時間: 15分鐘",
+                mapQuery: "名鉄バスセンター",
+                transitToNext: {
+                  mode: "巴士 7:50 - 10:32",
+                  duration: "2 小時 42 分鐘",
+                  note: "巴士已預訂",
+                  type: "pink"
+                }
+              },
+              {
+                time: "10:36",
+                name: "濃飛高速巴士白川鄉站",
+                duration: "停留: 10分鐘",
+                mapQuery: "白川郷バスターミナル",
+                hint: "可於巴士總站旁置物櫃寄放大型行李。",
+                transitToNext: { mode: "步行", duration: "14 分鐘" }
+              },
+              {
+                time: "10:59",
+                name: "天守閣展望台",
+                duration: "停留: 1小時",
+                mapQuery: "城山天守閣展望台 白川郷",
+                transitToNext: { mode: "步行", duration: "8 分鐘" }
+              },
+              {
+                time: "12:07",
+                name: "Tanaka-ya",
+                duration: "停留:1小時30分",
+                mapQuery: "Tanaka-ya 白川郷",
+                hint: "享用蕎麥麵。",
+                transitToNext: { mode: "步行", duration: "4 分鐘" }
+              },
+              {
+                time: "13:41",
+                name: "白川鄉合掌村 散策",
+                duration: "停留:2小時30分",
+                mapQuery: "白川郷合掌造り集落",
+                subSpots: [
+                  { name: "白川鄉 布丁的家", query: "白川郷 ぷりんの家" },
+                  { name: "ぜん助 五平餅", query: "ぜん助家" }
+                ],
+                transitToNext: { mode: "步行", duration: "4 分鐘" }
+              },
+              {
+                time: "16:15",
+                name: "濃飛高速巴士白川鄉站",
+                duration: "停留: 20分鐘",
+                mapQuery: "白川郷バスターミナル",
+                transitToNext: {
+                  mode: "巴士 16:35 - 17:25",
+                  duration: "50 分鐘",
+                  note: "巴士已預訂",
+                  type: "pink"
+                }
+              },
+              {
+                time: "17:25",
+                name: "高山濃飛巴士中心",
+                mapQuery: "高山濃飛バスセンター",
+                subSpots: [
+                  { name: "BOSS FOODS MARKET高山本店", query: "ボスフーズ マーケット本店" },
+                  { name: "星巴克 高山岡本店", query: "スターバックス コーヒー 高山岡本店" }
+                ],
+                transitToNext: { mode: "步行", duration: "8 分鐘" }
+              },
+              {
+                time: "17:33",
+                name: "糸守",
+                mapQuery: "糸守 高山",
+                hint: "晚餐未特定安排，可於高山市區自由覓食。",
+                subSpots: [
+                  { name: "Mikado 飛驒牛定食", query: "みかど" },
+                  { name: "高山皇室饢屋 印度咖哩", query: "ロイヤルナンハウス高山 花里店" }
+                ]
               }
-            },
-            {
-              time: "21:46",
-              name: "風來坊 名駅新幹線口店",
-              mapQuery: "風來坊 名駅新幹線口店",
-              note: "雞翅外帶回飯店即可",
-              transitToNext: { mode: "步行", duration: "約 2 分鐘" }
-            },
-            {
-              time: "22:00",
-              name: SANCO_MAIN_NAME,
-              duration: "返回住宿",
-              mapQuery: SANCO_MAIN_QUERY
-            }
-          ]
-        },
-        {
-          dayNum: 3,
-          date: "2026/12/25",
-          weekday: "週五",
-          route: "名古屋 → 白川鄉 → 高山市",
-          highlights: "天守閣展望台、合掌村散策、入住高山",
-          svgType: "village",
-          stops: [
-            {
-              time: "07:20",
-              name: SANCO_MAIN_NAME,
-              duration: "退房、寄放行李",
-              mapQuery: SANCO_MAIN_QUERY,
-              hint: "因需移動至高山，攜帶輕便行李即可。",
-              transitToNext: { mode: "步行", duration: "20 分鐘" }
-            },
-            {
-              time: "07:39",
-              name: "名鐵巴士中心",
-              duration: "停留時間: 15分鐘",
-              mapQuery: "名鉄バスセンター",
-              transitToNext: {
-                mode: "巴士 7:50 - 10:32",
-                duration: "2 小時 42 分鐘",
-                note: "巴士已預訂",
-                type: "pink"
+            ]
+          },
+          {
+            dayNum: 4,
+            date: "2026/12/26",
+            weekday: "週六",
+            route: "高山市 → 新穗高纜車",
+            highlights: "新穗高纜車、舩坂酒造店、高山市、弱尊咖哩、中橋公園夜色",
+            svgType: "ropeway",
+            stops: [
+              {
+                time: "08:15",
+                name: "糸守",
+                duration: "退房出發",
+                mapQuery: "糸守 高山",
+                hint: "大件行李可先寄放於巴士中心置物櫃。",
+                transitToNext: { mode: "步行", duration: "8 分鐘" }
+              },
+              {
+                time: "08:22",
+                name: "高山濃飛巴士中心",
+                duration: "停留: 18分鐘",
+                mapQuery: "高山濃飛バスセンター",
+                transitToNext: { mode: "巴士 8:40 - 10:16", duration: "1 小時 36 分鐘", note: "使用「奧飛驒全含套票2日票」(已購買)", type: "pink" }
+              },
+              {
+                time: "10:16",
+                name: "新穗高纜車",
+                duration: "停留:4小時39分",
+                mapQuery: "新穂高ロープウェイ",
+                hint: "山頂氣溫極低（常低於 -10°C），需做好防風保暖與防滑鞋具準備。",
+                note: "到櫃台憑電子套票兌換纜車實體卷。",
+                subSpots: [
+                  { name: "咖啡廳・簡餐「Mount view」", query: "咖啡廳・簡餐「Mount view」CAFE GOKAN" }
+                ],
+                transitToNext: { mode: "巴士 14:55 - 16:32", duration: "1 小時 37 分鐘" }
+              },
+              {
+                time: "16:32",
+                name: "高山濃飛巴士中心",
+                mapQuery: "高山濃飛バスセンター",
+                transitToNext: { mode: "步行", duration: "14 分鐘" }
+              },
+              {
+                time: "16:46",
+                name: "舩坂酒造店",
+                duration: "停留: 30分鐘",
+                mapQuery: "舩坂酒造店",
+                hint: "營業到 18:00。",
+                transitToNext: { mode: "步行", duration: "11 分鐘" }
+              },
+              {
+                time: "17:27",
+                name: "BEYOND HOTEL Takayama 1st",
+                duration: "停留: 30分鐘",
+                mapQuery: "BEYOND HOTEL Takayama 1st",
+                hint: "CHECK IN",
+                transitToNext: { mode: "步行", duration: "1 分鐘" }
+              },
+              {
+                time: "17:58",
+                name: "弱尊咖哩",
+                duration: "停留:1小時30分",
+                mapQuery: "弱尊 高山",
+                hint: "17:30 營業，建議提早到。",
+                transitToNext: { mode: "步行", duration: "9 分鐘" }
+              },
+              {
+                time: "19:37",
+                name: "中橋公園",
+                duration: "停留: 1小時",
+                mapQuery: "中橋 高山",
+                hint: "冬季飛驒高山燈光秀：16:30-21:30。",
+                transitToNext: { mode: "步行", duration: "10 分鐘" }
+              },
+              {
+                time: "20:47",
+                name: "BEYOND HOTEL Takayama 1st",
+                duration: "返回住宿",
+                mapQuery: "BEYOND HOTEL Takayama 1st"
               }
-            },
-            {
-              time: "10:36",
-              name: "濃飛高速巴士白川鄉站",
-              duration: "停留: 10分鐘",
-              mapQuery: "白川郷バスターミナル",
-              hint: "可於巴士總站旁置物櫃寄放大型行李。",
-              transitToNext: { mode: "步行", duration: "14 分鐘" }
-            },
-            {
-              time: "10:59",
-              name: "天守閣展望台",
-              duration: "停留: 1小時",
-              mapQuery: "城山天守閣展望台 白川郷",
-              transitToNext: { mode: "步行", duration: "8 分鐘" }
-            },
-            {
-              time: "12:07",
-              name: "Tanaka-ya",
-              duration: "停留:1小時30分",
-              mapQuery: "Tanaka-ya 白川郷",
-              hint: "享用蕎麥麵。",
-              transitToNext: { mode: "步行", duration: "4 分鐘" }
-            },
-            {
-              time: "13:41",
-              name: "白川鄉合掌村 散策",
-              duration: "停留:2小時30分",
-              mapQuery: "白川郷合掌造り集落",
-              subSpots: [
-                { name: "白川鄉 布丁的家", query: "白川郷 ぷりんの家" },
-                { name: "ぜん助 五平餅", query: "ぜん助家" }
-            ],
-              transitToNext: { mode: "步行", duration: "4 分鐘" }
-            },
-            {
-              time: "16:15",
-              name: "濃飛高速巴士白川鄉站",
-              duration: "停留: 20分鐘",
-              mapQuery: "白川郷バスターミナル",
-              transitToNext: {
-                mode: "巴士 16:35 - 17:25",
-                duration: "50 分鐘",
-                note: "巴士已預訂",
-                type: "pink"
+            ]
+          },
+          {
+            dayNum: 5,
+            date: "2026/12/27",
+            weekday: "週日",
+            route: "高山市 → 名古屋市區",
+            highlights: "宮川朝市、飛驒大鍾乳石洞、飛驒老街、麵家獅子丸",
+            svgType: "train",
+            stops: [
+              {
+                time: "07:40",
+                name: "BEYOND HOTEL Takayama 1st",
+                duration: "退房出發",
+                mapQuery: "BEYOND HOTEL Takayama 1st",
+                transitToNext: { mode: "步行", duration: "11 分鐘" }
+              },
+              {
+                time: "07:50",
+                name: "宮川朝市",
+                duration: "停留:1小時25分",
+                mapQuery: "宮川朝市",
+                subSpots: [
+                  { name: "Takoyaki Sago 章魚燒", query: "たこ焼きさごう", hours: "07:00–11:30" },
+                  { name: "小瀬徳魚店 白の命牛乳", query: "小瀬徳魚店", hours: "07:30–12:00" },
+                  { name: "宮川朝市コーヒー屋 可頌", query: "宮川朝市コーヒー屋", hours: "08:00–12:00" }
+                ],
+                transitToNext: { mode: "步行", duration: "13 分鐘" }
+              },
+              {
+                time: "09:28",
+                name: "高山濃飛巴士中心",
+                duration: "停留: 12分鐘",
+                mapQuery: "高山濃飛バスセンター",
+                hint: "去鍾乳洞前若有需要，可先將行李寄放於高山巴士中心置物櫃。",
+                transitToNext: { mode: "巴士 9:40 - 10:08", duration: "28 分鐘" }
+              },
+              {
+                time: "10:08",
+                name: "鍾乳洞口",
+                mapQuery: "鍾乳洞口 バス停",
+                transitToNext: { mode: "步行", duration: "1 分鐘" }
+              },
+              {
+                time: "10:09",
+                name: "飛騨大鍾乳洞案内所",
+                duration: "停留: 20分鐘",
+                mapQuery: "飛騨大鍾乳洞",
+                note: "登記接駁車，並先約回程的接駁時間",
+                transitToNext: { mode: "接駁車", duration: "4 分鐘" }
+              },
+              {
+                time: "10:32",
+                name: "飛騨大鐘乳石洞",
+                duration: "停留:1小時30分",
+                mapQuery: "飛騨大鍾乳洞",
+                ticket: "搭配套票優惠價 ￥900",
+                transitToNext: { mode: "步行", duration: "4 分鐘" }
+              },
+              {
+                time: "12:06",
+                name: "鍾乳堂",
+                duration: "停留:1小時24分",
+                mapQuery: "鍾乳堂 Syokudo and Teishoku restaurant",
+                hint: "享用午餐。",
+                transitToNext: { mode: "步行", duration: "5 分鐘" }
+              },
+              {
+                time: "13:35",
+                name: "飛騨大鐘乳石洞",
+                duration: "停留: 10分鐘",
+                mapQuery: "飛騨大鍾乳洞",
+                transitToNext: { mode: "接駁車", duration: "4 分鐘" }
+              },
+              {
+                time: "13:48",
+                name: "飛騨大鍾乳洞案内所",
+                mapQuery: "飛騨大鍾乳洞",
+                transitToNext: { mode: "步行", duration: "1 分鐘" }
+              },
+              {
+                time: "13:49",
+                name: "鍾乳洞口",
+                duration: "停留: 10分鐘",
+                mapQuery: "鍾乳洞口 バス停",
+                transitToNext: { mode: "巴士 13:59 - 14:31", duration: "33 分鐘" }
+              },
+              {
+                time: "14:32",
+                name: "高山濃飛巴士中心",
+                mapQuery: "高山濃飛バスセンター",
+                transitToNext: { mode: "步行", duration: "14 分鐘" }
+              },
+              {
+                time: "14:46",
+                name: "飛驒老街",
+                duration: "停留:1小時46分",
+                mapQuery: "飛騨高山古い町並",
+                subSpots: [
+                  { name: "飛驒 特牛 壽司專賣店", query: "飛驒 こって牛" },
+                  { name: "高山布丁亭", query: "高山プリン亭" },
+                  { name: "橋本煎餅堂", query: "橋本煎餅堂" }
+                ],
+                transitToNext: { mode: "步行", duration: "13 分鐘" }
+              },
+              {
+                time: "16:45",
+                name: "高山濃飛巴士中心",
+                duration: "停留: 15分鐘",
+                mapQuery: "高山濃飛バスセンター",
+                transitToNext: {
+                  mode: "巴士 17:00 - 19:35",
+                  duration: "2 小時 35 分鐘",
+                  note: "巴士已預約",
+                  type: "pink"
+                }
+              },
+              {
+                time: "19:35",
+                name: "名古屋車站",
+                mapQuery: "名古屋駅",
+                transitToNext: { mode: "步行", duration: "10 分鐘" }
+              },
+              {
+                time: "19:45",
+                name: "麵家 獅子丸",
+                duration: "停留: 1小時",
+                mapQuery: "麺家 獅子丸",
+                hint: "營業至 21:00。",
+                transitToNext: { mode: "步行", duration: "8 分鐘" }
+              },
+              {
+                time: "20:53",
+                name: SANCO_MAIN_NAME,
+                duration: "Check in",
+                mapQuery: SANCO_MAIN_QUERY
               }
-            },
-            {
-              time: "17:25",
-              name: "高山濃飛巴士中心",
-              mapQuery: "高山濃飛バスセンター",
-              subSpots: [
-                { name: "BOSS FOODS MARKET高山本店", query: "ボスフーズ マーケット本店" },
-                { name: "星巴克 高山岡本店", query: "スターバックス コーヒー 高山岡本店" }
-            ],
-              transitToNext: { mode: "步行", duration: "8 分鐘" }
-            },
-            {
-              time: "17:33",
-              name: "糸守",
-              mapQuery: "糸守 高山",
-              hint: "晚餐未特定安排，可於高山市區自由覓食。",
-              subSpots: [
-                { name: "Mikado 飛驒牛定食", query: "みかど" },
-                { name: "高山皇室饢屋 印度咖哩", query: "ロイヤルナンハウス高山 花里店" }
-            ],
-            }
-          ]
-        },
-        {
-          dayNum: 4,
-          date: "2026/12/26",
-          weekday: "週六",
-          route: "高山市 → 新穗高纜車",
-          highlights: "新穗高纜車、舩坂酒造店、高山市、弱尊咖哩、中橋公園夜色",
-          svgType: "ropeway",
-          stops: [
-            {
-              time: "08:15",
-              name: "糸守",
-              duration: "退房出發",
-              mapQuery: "糸守 高山",
-              hint: "大件行李可先寄放於巴士中心置物櫃。",
-              transitToNext: { mode: "步行", duration: "8 分鐘" }
-            },
-            {
-              time: "08:22",
-              name: "高山濃飛巴士中心",
-              duration: "停留: 18分鐘",
-              mapQuery: "高山濃飛バスセンター",
-              transitToNext: { mode: "巴士 8:40 - 10:16", duration: "1 小時 36 分鐘",note: "使用「奧飛驒全含套票2日票」(已購買)",type: "pink" }
-            },
-            {
-              time: "10:16",
-              name: "新穗高纜車",
-              duration: "停留:4小時39分",
-              mapQuery: "新穂高ロープウェイ",
-              hint: "山頂氣溫極低（常低於 -10°C），需做好防風保暖與防滑鞋具準備。",
-              note: "到櫃台憑電子套票兌換纜車實體卷。",
-              subSpots: [
-                { name: "咖啡廳・簡餐「Mount view」", query: "咖啡廳・簡餐「Mount view」CAFE GOKAN" }
-            ],
-              transitToNext: { mode: "巴士 14:55 - 16:32", duration: "1 小時 37 分鐘" }
-            },
-            {
-              time: "16:32",
-              name: "高山濃飛巴士中心",
-              mapQuery: "高山濃飛バスセンター",
-              transitToNext: { mode: "步行", duration: "14 分鐘" }
-            },
-            {
-              time: "16:46",
-              name: "舩坂酒造店",
-              duration: "停留: 30分鐘",
-              mapQuery: "舩坂酒造店",
-              hint: "營業到 18:00。",
-              transitToNext: { mode: "步行", duration: "11 分鐘" }
-            },
-            {
-              time: "17:27",
-              name: "BEYOND HOTEL Takayama 1st",
-              duration: "停留: 30分鐘",
-              mapQuery: "BEYOND HOTEL Takayama 1st",
-              hint: "CHECK IN",
-              transitToNext: { mode: "步行", duration: "1 分鐘" }
-            },
-            {
-              time: "17:58",
-              name: "弱尊咖哩",
-              duration: "停留:1小時30分",
-              mapQuery: "弱尊 高山",
-              hint: "17:30 營業，建議提早到。",
-              transitToNext: { mode: "步行", duration: "9 分鐘" }
-            },
-            {
-              time: "19:37",
-              name: "中橋公園",
-              duration: "停留: 1小時",
-              mapQuery: "中橋 高山",
-              hint: "冬季飛驒高山燈光秀：16:30-21:30。",
-              transitToNext: { mode: "步行", duration: "10 分鐘" }
-            },
-            {
-              time: "20:47",
-              name: "BEYOND HOTEL Takayama 1st",
-              duration: "返回住宿",
-              mapQuery: "BEYOND HOTEL Takayama 1st"
-            }
-          ]
-        },
-        {
-          dayNum: 5,
-          date: "2026/12/27",
-          weekday: "週日",
-          route: "高山市 → 名古屋市區",
-          highlights: "宮川朝市、飛驒大鍾乳石洞、飛驒老街、麵家獅子丸",
-          svgType: "train",
-          stops: [
-            {
-              time: "07:40",
-              name: "BEYOND HOTEL Takayama 1st",
-              duration: "退房出發",
-              mapQuery: "BEYOND HOTEL Takayama 1st",
-              transitToNext: { mode: "步行", duration: "11 分鐘" }
-            },
-            {
-              time: "07:50",
-              name: "宮川朝市",
-              duration: "停留:1小時25分",
-              mapQuery: "宮川朝市",
-              subSpots: [
-                { name: "Takoyaki Sago 章魚燒", query: "たこ焼きさごう", hours: "07:00–11:30"},
-                { name: "小瀬徳魚店 白の命牛乳", query: "小瀬徳魚店", hours: "07:30–12:00" },
-                { name: "宮川朝市コーヒー屋 可頌", query: "宮川朝市コーヒー屋", hours: "08:00–12:00" }
-            ],
-              transitToNext: { mode: "步行", duration: "13 分鐘" }
-            },
-            {
-              time: "09:28",
-              name: "高山濃飛巴士中心",
-              duration: "停留: 12分鐘",
-              mapQuery: "高山濃飛バスセンター",
-              hint: "去鍾乳洞前若有需要，可先將行李寄放於高山巴士中心置物櫃。",
-              transitToNext: { mode: "巴士 9:40 - 10:08", duration: "28 分鐘" }
-            },
-            {
-              time: "10:08",
-              name: "鍾乳洞口",
-              mapQuery: "鍾乳洞口 バス停",
-              transitToNext: { mode: "步行", duration: "1 分鐘" }
-            },
-            {
-              time: "10:09",
-              name: "飛騨大鍾乳洞案内所",
-              duration: "停留: 20分鐘",
-              mapQuery: "飛騨大鍾乳洞",
-              note: "登記接駁車，並先約回程的接駁時間",
-              transitToNext: { mode: "接駁車", duration: "4 分鐘" }
-            },
-            {
-              time: "10:32",
-              name: "飛騨大鐘乳石洞",
-              duration: "停留:1小時30分",
-              mapQuery: "飛騨大鍾乳洞",
-              ticket: "搭配套票優惠價 ￥900",
-              transitToNext: { mode: "步行", duration: "4 分鐘" }
-            },
-            {
-              time: "12:06",
-              name: "鍾乳堂",
-              duration: "停留:1小時24分",
-              mapQuery: "鍾乳堂 Syokudo and Teishoku restaurant",
-              hint: "享用午餐。",
-              transitToNext: { mode: "步行", duration: "5 分鐘" }
-            },
-            {
-              time: "13:35",
-              name: "飛騨大鐘乳石洞",
-              duration: "停留: 10分鐘",
-              mapQuery: "飛騨大鍾乳洞",
-              transitToNext: { mode: "接駁車", duration: "4 分鐘" }
-            },
-            {
-              time: "13:48",
-              name: "飛騨大鍾乳洞案内所",
-              mapQuery: "飛騨大鍾乳洞",
-              transitToNext: { mode: "步行", duration: "1 分鐘" }
-            },
-            {
-              time: "13:49",
-              name: "鍾乳洞口",
-              duration: "停留: 10分鐘",
-              mapQuery: "鍾乳洞口 バス停",             
-              transitToNext: { mode: "巴士 13:59 - 14:31", duration: "33 分鐘" }
-            },
-            {
-              time: "14:32",
-              name: "高山濃飛巴士中心",
-              mapQuery: "高山濃飛バスセンター",
-              transitToNext: { mode: "步行", duration: "14 分鐘" }
-            },
-            {
-              time: "14:46",
-              name: "飛驒老街",
-              duration: "停留:1小時46分",
-              mapQuery: "飛騨高山古い町並",
-              subSpots: [
-                { name: "飛驒 特牛 壽司專賣店", query: "飛驒 こって牛" },
-                { name: "高山布丁亭", query: "高山プリン亭" },
-                { name: "橋本煎餅堂", query: "橋本煎餅堂" }
-              ],
-              transitToNext: { mode: "步行", duration: "13 分鐘" }
-            },
-            {
-              time: "16:45",
-              name: "高山濃飛巴士中心",
-              duration: "停留: 15分鐘",
-              mapQuery: "高山濃飛バスセンター",
-              transitToNext: {
-                mode: "巴士 17:00 - 19:35",
-                duration: "2 小時 35 分鐘",
-                note: "巴士已預約",
-                type: "pink"
+            ]
+          },
+          {
+            dayNum: 6,
+            date: "2026/12/28",
+            weekday: "週一",
+            route: "名古屋市區",
+            highlights: "Renga-tei 早餐、名古屋城、大須商店街、HARBS、榮商圈、中部電力未來塔",
+            svgType: "tower",
+            stops: [
+              {
+                time: "07:45",
+                name: SANCO_MAIN_NAME,
+                mapQuery: SANCO_MAIN_QUERY,
+                transitToNext: { mode: "地鐵", duration: "15 分鐘" }
+              },
+              {
+                time: "07:59",
+                name: "Renga-tei",
+                duration: "停留: 1小時",
+                mapQuery: "カフェ れんが亭 名古屋",
+                hint: "享用名古屋特色早餐：小倉紅豆吐司。",
+                transitToNext: { mode: "地鐵", duration: "19 分鐘" }
+              },
+              {
+                time: "09:18",
+                name: "名古屋城",
+                duration: "停留:1小時30分",
+                mapQuery: "名古屋城",
+                ticket: "成人 ￥1000",
+                hint: "名古屋城於 12/29-1/1 休館，今日為本年最後一天，建議可以提早到。德川園周一公休。",
+                transitToNext: { mode: "步行", duration: "6 分鐘" }
+              },
+              {
+                time: "10:54",
+                name: "金鯱橫丁義直區",
+                duration: "停留: 1小時",
+                mapQuery: "金シャチ横丁 義直ゾーン",
+                transitToNext: { mode: "地鐵", duration: "24 分鐘" }
+              },
+              {
+                time: "12:18",
+                name: "大須觀音",
+                duration: "停留: 20分鐘",
+                mapQuery: "大須観音",
+                transitToNext: { mode: "步行", duration: "6 分鐘" }
+              },
+              {
+                time: "12:44",
+                name: "大須商店街",
+                duration: "停留:1小時30分",
+                mapQuery: "大須商店街",
+                transitToNext: { mode: "地鐵", duration: "17 分鐘" }
+              },
+              {
+                time: "14:31",
+                name: "HARBS 本店",
+                duration: "停留: 20分鐘",
+                mapQuery: "HARBS 栄本店",
+                hint: "內用通常需排隊，建議外帶至公園享用。",
+                transitToNext: { mode: "步行", duration: "2 分鐘" }
+              },
+              {
+                time: "14:53",
+                name: "久屋大通公園",
+                duration: "停留: 30分鐘",
+                mapQuery: "久屋大通公園",
+                transitToNext: { mode: "步行", duration: "5 分鐘" }
+              },
+              {
+                time: "15:28",
+                name: "榮商圈購物",
+                duration: "自由逛街至 17:30",
+                mapQuery: "栄駅 名古屋",
+                subSpots: [
+                  { name: "唐吉訶德榮本店", query: "ドン・キホーテ 栄本店" },
+                  { name: "藍瓶咖啡名古屋榮", query: "ブルーボトルコーヒー 名古屋栄カフェ" },
+                  { name: "HOKA 中日大樓店", query: "HOKA 中日ビル" },
+                  { name: "無印良品 Maruei Galleria店", query: "無印良品 マルエイガレリア" }
+                ],
+                transitToNext: { mode: "步行", duration: "約 5 分鐘" }
+              },
+              {
+                time: "17:30",
+                name: "名古屋榮三越",
+                duration: "停留: 2小時",
+                mapQuery: "名古屋栄三越",
+                hint: "逛逛 + 吃晚餐，B1超市可以買伴手禮！",
+                transitToNext: { mode: "步行", duration: "10 分鐘" }
+              },
+              {
+                time: "19:18",
+                name: "中部電力未來塔",
+                duration: "停留: 30分鐘",
+                mapQuery: "中部電力 MIRAI TOWER",
+                transitToNext: { mode: "步行", duration: "5 分鐘" }
+              },
+              {
+                time: "19:52",
+                name: "綠洲 21",
+                duration: "停留: 30分鐘",
+                mapQuery: "オアシス21",
+                hint: "整修中，可至藝術文化中心 11F 看夜景。",
+                subSpots: [
+                  { name: "愛知藝術文化中心", query: "愛知芸術文化センター", hours: "09:00–22:00" }
+                ],
+                transitToNext: { mode: "地鐵", duration: "16 分鐘" }
+              },
+              {
+                time: "20:39",
+                name: SANCO_MAIN_NAME,
+                duration: "返回住宿",
+                mapQuery: SANCO_MAIN_QUERY
               }
-            },
-            {
-              time: "19:35",
-              name: "名古屋車站",
-              mapQuery: "名古屋駅",
-              transitToNext: { mode: "步行", duration: "10 分鐘" }
-            },
-            {
-              time: "19:45",
-              name: "麵家 獅子丸",
-              duration: "停留: 1小時",
-              mapQuery: "麺家 獅子丸",
-              hint: "營業至 21:00。",
-              transitToNext: { mode: "步行", duration: "8 分鐘" }
-            },
-            {
-              time: "20:53",
-              name: SANCO_MAIN_NAME,
-              duration: "Check in",
-              mapQuery: SANCO_MAIN_QUERY
-            }
-          ]
-        },
-        {
-          dayNum: 6,
-          date: "2026/12/28",
-          weekday: "週一",
-          route: "名古屋市區",
-          highlights: "Renga-tei 早餐、名古屋城、大須商店街、HARBS、榮商圈、中部電力未來塔",
-          svgType: "tower",
-          stops: [
-            {
-              time: "07:45",
-              name: SANCO_MAIN_NAME,
-              mapQuery: SANCO_MAIN_QUERY,
-              transitToNext: { mode: "地鐵", duration: "15 分鐘" }
-            },
-            {
-              time: "07:59",
-              name: "Renga-tei",
-              duration: "停留: 1小時",
-              mapQuery: "カフェ れんが亭 名古屋",
-              hint: "享用名古屋特色早餐：小倉紅豆吐司。",
-              transitToNext: { mode: "地鐵", duration: "19 分鐘" }
-            },
-            {
-              time: "09:18",
-              name: "名古屋城",
-              duration: "停留:1小時30分",
-              mapQuery: "名古屋城",
-              ticket: "成人 ￥1000",
-              hint: "名古屋城於 12/29-1/1 休館，今日為本年最後一天，建議可以提早到。德川園周一公休。",
-              transitToNext: { mode: "步行", duration: "6 分鐘" }
-            },
-            {
-              time: "10:54",
-              name: "金鯱橫丁義直區",
-              duration: "停留: 1小時",
-              mapQuery: "金シャチ横丁 義直ゾーン",
-              transitToNext: { mode: "地鐵", duration: "24 分鐘" }
-            },
-            {
-              time: "12:18",
-              name: "大須觀音",
-              duration: "停留: 20分鐘",
-              mapQuery: "大須観音",
-              transitToNext: { mode: "步行", duration: "6 分鐘" }
-            },
-            {
-              time: "12:44",
-              name: "大須商店街",
-              duration: "停留:1小時30分",
-              mapQuery: "大須商店街",
-              transitToNext: { mode: "地鐵", duration: "17 分鐘" }
-            },
-            {
-              time: "14:31",
-              name: "HARBS 本店",
-              duration: "停留: 20分鐘",
-              mapQuery: "HARBS 栄本店",
-              hint: "內用通常需排隊，建議外帶至公園享用。",
-              transitToNext: { mode: "步行", duration: "2 分鐘" }
-            },
-            {
-              time: "14:53",
-              name: "久屋大通公園",
-              duration: "停留: 30分鐘",
-              mapQuery: "久屋大通公園",
-              transitToNext: { mode: "步行", duration: "5 分鐘" }
-            },
-            {
-              time: "15:28",
-              name: "榮商圈購物",
-              duration: "自由逛街至 17:30",
-              mapQuery: "栄駅 名古屋",
-              subSpots: [
-                { name: "唐吉訶德榮本店", query: "ドン・キホーテ 栄本店" },
-                { name: "藍瓶咖啡名古屋榮", query: "ブルーボトルコーヒー 名古屋栄カフェ" },
-                { name: "HOKA 中日大樓店", query: "HOKA 中日ビル" },
-                { name: "無印良品 Maruei Galleria店", query: "無印良品 マルエイガレリア" }
-              ],
-              transitToNext: { mode: "步行", duration: "約 5 分鐘" }
-            },
-            {
-              time: "17:30",
-              name: "名古屋榮三越",
-              duration: "停留: 2小時",
-              mapQuery: "名古屋栄三越",
-              hint: "逛逛 + 吃晚餐，B1超市可以買伴手禮！",
-              transitToNext: { mode: "步行", duration: "10 分鐘" }
-            },
-            {
-              time: "19:18",
-              name: "中部電力未來塔",
-              duration: "停留: 30分鐘",
-              mapQuery: "中部電力 MIRAI TOWER",
-              transitToNext: { mode: "步行", duration: "5 分鐘" }
-            },
-            {
-              time: "19:52",
-              name: "綠洲 21",
-              duration: "停留: 30分鐘",
-              mapQuery: "オアシス21",
-              hint: "整修中，可至藝術文化中心 11F 看夜景。",
-              subSpots: [
-                { name: "愛知藝術文化中心", query: "愛知芸術文化センター", hours: "09:00–22:00"}
-              ],
-              transitToNext: { mode: "地鐵", duration: "16 分鐘" }
-            },
-            {
-              time: "20:39",
-              name: SANCO_MAIN_NAME,
-              duration: "返回住宿",
-              mapQuery: SANCO_MAIN_QUERY
-            }
-          ]
-        },
-        {
-          dayNum: 7,
-          date: "2026/12/29",
-          weekday: "週二",
-          route: "名古屋 → 台灣",
-          highlights: "波音博物館、中部國際機場、返台",
-          svgType: "plane",
-          stops: [
-            {
-              time: "08:00",
-              name: SANCO_MAIN_NAME,
-              duration: "退房出發",
-              mapQuery: SANCO_MAIN_QUERY,
-              transitToNext: { mode: "名鐵特急", duration: "50 分鐘" }
-            },
-            {
-              time: "08:49",
-              name: "中部國際機場",
-              duration: "停留:1小時30分",
-              mapQuery: "中部国際空港駅",
-              hint: "在一航採購完，再前往波音博物館。",
-              subSpots: [
-                { name: "蝦仙貝之里 中部國際機場店", query: "えびせんべいの里 セントレア店" }
-              ],
-              transitToNext: { mode: "步行", duration: "7 分鐘" }
-            },
-            {
-              time: "10:26",
-              name: "波音博物館 FLIGHT OF DREAMS",
-              duration: "停留: 45分鐘",
-              mapQuery: "FLIGHT OF DREAMS 中部国際空港",
-              transitToNext: { mode: "步行", duration: "9 分鐘" }
-            },
-            {
-              time: "11:20",
-              name: "中部國際機場第二航廈",
-              duration: "停留: 2小時",
-              mapQuery: "中部国際空港 第2ターミナル",
-              hint: "表定起飛約 13:20，提前 2 小時報到。",
-              transitToNext: { mode: "飛機 IT207", duration: "3 小時 35 分鐘", type: "blue", hideRouteBtn: true }
-            },
-            {
-              time: "15:55",
-              name: "桃園機場第一航廈",
-              duration: "快樂返抵台灣",
-              mapQuery: "桃園國際機場第一航廈"
-            }
-          ]
-        }
-      ]
-    };
+            ]
+          },
+          {
+            dayNum: 7,
+            date: "2026/12/29",
+            weekday: "週二",
+            route: "名古屋 → 台灣",
+            highlights: "波音博物館、中部國際機場、返台",
+            svgType: "plane",
+            stops: [
+              {
+                time: "08:00",
+                name: SANCO_MAIN_NAME,
+                duration: "退房出發",
+                mapQuery: SANCO_MAIN_QUERY,
+                transitToNext: { mode: "名鐵特急", duration: "50 分鐘" }
+              },
+              {
+                time: "08:49",
+                name: "中部國際機場",
+                duration: "停留:1小時30分",
+                mapQuery: "中部国際空港駅",
+                hint: "在一航採購完，再前往波音博物館。",
+                subSpots: [
+                  { name: "蝦仙貝之里 中部國際機場店", query: "えびせんべいの里 セントレア店" }
+                ],
+                transitToNext: { mode: "步行", duration: "7 分鐘" }
+              },
+              {
+                time: "10:26",
+                name: "波音博物館 FLIGHT OF DREAMS",
+                duration: "停留: 45分鐘",
+                mapQuery: "FLIGHT OF DREAMS 中部国際空港",
+                transitToNext: { mode: "步行", duration: "9 分鐘" }
+              },
+              {
+                time: "11:20",
+                name: "中部國際機場第二航廈",
+                duration: "停留: 2小時",
+                mapQuery: "中部国際空港 第2ターミナル",
+                hint: "表定起飛約 13:20，提前 2 小時報到。",
+                transitToNext: { mode: "飛機 IT207", duration: "3 小時 35 分鐘", type: "blue", hideRouteBtn: true }
+              },
+              {
+                time: "15:55",
+                name: "桃園機場第一航廈",
+                duration: "快樂返抵台灣",
+                mapQuery: "桃園國際機場第一航廈"
+              }
+            ]
+          }
+        ]
+      },
+      // ==================== 【旅程 A 結束】 ====================
 
-    const defaultChecklist = [
-      { id: "c1", category: "1. 證件與票券", text: "護照", checked: false },
-      { id: "c2", category: "1. 證件與票券", text: "Visit Japan Web 入境QRcode", checked: false },
-      { id: "c3", category: "1. 證件與票券", text: "台灣身分證(可帶可不帶)", checked: false },
-      { id: "c4", category: "1. 證件與票券", text: "ICOCA卡", checked: false },
-      { id: "c5", category: "2. 冬季防寒保暖(白川鄉/高山/新穗高)", text: "羽絨外套", checked: false },
-      { id: "c6", category: "2. 冬季防寒保暖(白川鄉/高山/新穗高)", text: "發熱衣褲、毛帽、圍巾、防水手套、墨鏡", checked: false },
-      { id: "c7", category: "2. 冬季防寒保暖(白川鄉/高山/新穗高)", text: "防水鞋 (搭配簡易冰爪 + 出發前噴防水噴霧)", checked: false },
-      { id: "c8", category: "2. 冬季防寒保暖(白川鄉/高山/新穗高)", text: "口罩", checked: false },
-      { id: "c9", category: "2. 冬季防寒保暖(白川鄉/高山/新穗高)", text: "保濕乳液 & 護唇膏", checked: false },
-      { id: "c10", category: "3. 電子與日用", text: "日本網卡 / eSIM", checked: false },
-      { id: "c11", category: "3. 電子與日用", text: "行動電源（必須放隨身行李，不可拖運）", checked: false },
-      { id: "c12", category: "3. 電子與日用", text: "充電線、豆腐頭（充電線建議使用USB-A的頭，巴士上才能使用）", checked: false },
-      { id: "c13", category: "3. 電子與日用", text: "日幣現金 & 海外信用卡", checked: false },
-      { id: "c14", category: "3. 電子與日用", text: "隨身藥品（暈車藥、血壓藥、止痛藥等）", checked: false },
-      { id: "c15", category: "3. 電子與日用", text: "酒精擦、濕紙巾、衛生紙", checked: false }
+      // ==================== 【旅程 B 開始：請在這裡改為你的新旅程（複製此區塊即可新增旅程 C）】 ====================
+      {
+        id: "next_trip_template",
+        tabLabel: "✈️ 2027 京阪",
+        badge: "CHERRY BLOSSOMS · 2027",
+        title: "京阪 6日遊",
+        dateRange: "2027/04/06 (二) — 2027/04/11 (日)",
+        locations: "京都、天橋立、大阪",
+        heroTheme: "Kyoto to Osaka",
+        flights: [
+          {
+            direction: "去程 · Day 1",
+            flightNo: "航班編號（待填）",
+            route: "出發機場 → 抵達機場",
+            duration: "飛行時間（待填）",
+            note: "可在此填寫報到時間與機場轉乘提醒。"
+          }
+        ],
+        accommodations: [
+          {
+            nights: "Day 1 - 3（共 3 晚）",
+            name: "飯店名稱（待填）",
+            mapQuery: "京都駅",
+            note: "可在此填寫飯店地址與交通方式。"
+          }
+        ],
+        reservedBuses: [],
+        defaultChecklist: [
+          { id: "n1", category: "1. 證件與票券", text: "護照", checked: false },
+          { id: "n2", category: "1. 證件與票券", text: "機票 / 訂房確認單", checked: false },
+          { id: "n3", category: "2. 電子與日用", text: "網卡 / eSIM、行動電源", checked: false }
+        ],
+        days: [
+          {
+            dayNum: 1,
+            date: "2027/04/06",
+            weekday: "週二",
+            route: "出發 → 目的地第一站",
+            highlights: "抵達目的地、飯店入住、周邊散步",
+            svgType: "plane",
+            stops: [
+              {
+                time: "09:00",
+                name: "出發機場",
+                duration: "停留: 2小時",
+                mapQuery: "桃園國際機場",
+                hint: "複製 nagoya_2026 的格式即可快速擴充更多天數與站點！",
+                transitToNext: { mode: "飛機", duration: "約 3 小時", type: "blue", hideRouteBtn: true }
+              },
+              {
+                time: "13:00",
+                name: "目的地車站",
+                duration: "抵達",
+                mapQuery: "東京駅",
+                note: "在 HTML 檔案的 trips 陣列中新增或修改資料即可。"
+              }
+            ]
+          },
+          {
+            dayNum: 2,
+            date: "2027/04/07",
+            weekday: "週三",
+            route: "出發 → 目的地第一站",
+            highlights: "飯店入住、周邊散步",
+            svgType: "plane",
+            stops: [
+              {
+                time: "09:00",
+                name: "出發機場",
+                duration: "停留: 2小時",
+                mapQuery: "桃園國際機場",
+                hint: "複製 nagoya_2026 的格式即可快速擴充更多天數與站點！",
+                transitToNext: { mode: "飛機", duration: "約 3 小時", type: "blue", hideRouteBtn: true }
+              },
+              {
+                time: "13:00",
+                name: "目的地車站",
+                duration: "抵達",
+                mapQuery: "東京駅",
+                note: "在 HTML 檔案的 trips 陣列中新增或修改資料即可。"
+              }
+            ]
+          },
+          {
+            dayNum: 2,
+            date: "2027/04/07",
+            weekday: "週三",
+            route: "出發 → 目的地第一站",
+            highlights: "飯店入住、周邊散步",
+            svgType: "plane",
+            stops: [
+              {
+                time: "09:00",
+                name: "出發機場",
+                duration: "停留: 2小時",
+                mapQuery: "桃園國際機場",
+                hint: "複製 nagoya_2026 的格式即可快速擴充更多天數與站點！",
+                transitToNext: { mode: "飛機", duration: "約 3 小時", type: "blue", hideRouteBtn: true }
+              },
+              {
+                time: "13:00",
+                name: "目的地車站",
+                duration: "抵達",
+                mapQuery: "東京駅",
+                note: "在 HTML 檔案的 trips 陣列中新增或修改資料即可。"
+              }
+            ]
+          },
+          {
+            dayNum: 3,
+            date: "2027/04/08",
+            weekday: "週四",
+            route: "出發 → 目的地第一站",
+            highlights: "飯店入住、周邊散步",
+            svgType: "plane",
+            stops: [
+              {
+                time: "09:00",
+                name: "出發機場",
+                duration: "停留: 2小時",
+                mapQuery: "桃園國際機場",
+                hint: "複製 nagoya_2026 的格式即可快速擴充更多天數與站點！",
+                transitToNext: { mode: "飛機", duration: "約 3 小時", type: "blue", hideRouteBtn: true }
+              },
+              {
+                time: "13:00",
+                name: "目的地車站",
+                duration: "抵達",
+                mapQuery: "東京駅",
+                note: "在 HTML 檔案的 trips 陣列中新增或修改資料即可。"
+              }
+            ]
+          },
+          {
+            dayNum: 4,
+            date: "2027/04/09",
+            weekday: "週五",
+            route: "出發 → 目的地第一站",
+            highlights: "飯店入住、周邊散步",
+            svgType: "plane",
+            stops: [
+              {
+                time: "09:00",
+                name: "出發機場",
+                duration: "停留: 2小時",
+                mapQuery: "桃園國際機場",
+                hint: "複製 nagoya_2026 的格式即可快速擴充更多天數與站點！",
+                transitToNext: { mode: "飛機", duration: "約 3 小時", type: "blue", hideRouteBtn: true }
+              },
+              {
+                time: "13:00",
+                name: "目的地車站",
+                duration: "抵達",
+                mapQuery: "東京駅",
+                note: "在 HTML 檔案的 trips 陣列中新增或修改資料即可。"
+              }
+            ]
+          },
+          {
+            dayNum: 5,
+            date: "2027/04/10",
+            weekday: "週六",
+            route: "出發 → 目的地第一站",
+            highlights: "飯店入住、周邊散步",
+            svgType: "plane",
+            stops: [
+              {
+                time: "09:00",
+                name: "出發機場",
+                duration: "停留: 2小時",
+                mapQuery: "桃園國際機場",
+                hint: "複製 nagoya_2026 的格式即可快速擴充更多天數與站點！",
+                transitToNext: { mode: "飛機", duration: "約 3 小時", type: "blue", hideRouteBtn: true }
+              },
+              {
+                time: "13:00",
+                name: "目的地車站",
+                duration: "抵達",
+                mapQuery: "東京駅",
+                note: "在 HTML 檔案的 trips 陣列中新增或修改資料即可。"
+              }
+            ]
+          },
+          {
+            dayNum: 6,
+            date: "2027/04/11",
+            weekday: "週日",
+            route: "出發 → 目的地第一站",
+            highlights: "飯店入住、周邊散步",
+            svgType: "plane",
+            stops: [
+              {
+                time: "09:00",
+                name: "出發機場",
+                duration: "停留: 2小時",
+                mapQuery: "桃園國際機場",
+                hint: "複製 nagoya_2026 的格式即可快速擴充更多天數與站點！",
+                transitToNext: { mode: "飛機", duration: "約 3 小時", type: "blue", hideRouteBtn: true }
+              },
+              {
+                time: "13:00",
+                name: "目的地車站",
+                duration: "抵達",
+                mapQuery: "東京駅",
+                note: "在 HTML 檔案的 trips 陣列中新增或修改資料即可。"
+              }
+            ]
+          }
+        ]
+      }
+      // ==================== 【旅程 B 結束】 ====================
     ];
 
-    const STORAGE_KEY = "nagoya_2026_checklist_v2";
-    const MOTION_STORAGE_KEY = "nagoya_2026_reduced_motion_v1";
+    const MOTION_STORAGE_KEY = "travel_journal_reduced_motion_v1";
 
-    let checklist = JSON.parse(localStorage.getItem(STORAGE_KEY)) || defaultChecklist;
+    let activeTripId = trips[0].id;
     let activeTab = "overview";
+    let checklist = [];
+
+    function getActiveTrip() {
+      return trips.find(t => t.id === activeTripId) || trips[0];
+    }
+
+    function getChecklistStorageKey(tripId) {
+      return `travel_checklist_${tripId}_v1`;
+    }
+
+    function loadChecklistForActiveTrip() {
+      const trip = getActiveTrip();
+      const saved = localStorage.getItem(getChecklistStorageKey(trip.id));
+      if (saved) {
+        checklist = JSON.parse(saved);
+      } else {
+        checklist = JSON.parse(JSON.stringify(trip.defaultChecklist || []));
+      }
+    }
 
     function saveChecklist() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(checklist));
+      const trip = getActiveTrip();
+      localStorage.setItem(getChecklistStorageKey(trip.id), JSON.stringify(checklist));
     }
 
     function getMapUrl(query) {
@@ -1652,39 +1915,85 @@
     function getTransitIcon(mode) {
       if (mode.includes("飛機")) return "✈️";
       if (mode.includes("巴士") || mode.includes("接駁車")) return "🚌";
-      if (mode.includes("地鐵") || mode.includes("名鐵")) return "🚃";
+      if (mode.includes("地鐵") || mode.includes("名鐵") || mode.includes("電車")) return "🚃";
       return "🚶";
+    }
+
+    function getHeroSvg(theme) {
+      if (theme === "nagoya") {
+        return `
+          <svg class="hero-svg" viewBox="0 0 520 195" role="img" aria-label="名古屋城、合掌村、電車與冬日山景繪本插圖">
+            <polygon points="24,148 118,62 212,148" fill="#A8D3E6" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round" />
+            <polygon points="118,62 142,86 126,92 118,84 108,92 94,86" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2.5" stroke-linejoin="round" />
+            <g class="anim-sway">
+              <polygon points="56,148 100,98 144,148" fill="#F2A497" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round" />
+              <rect x="74" y="126" width="52" height="22" fill="#FFFCF6" stroke="#3E3A39" stroke-width="3" />
+              <rect x="95" y="132" width="10" height="16" fill="#F6D27A" stroke="#3E3A39" stroke-width="2.5" />
+            </g>
+            <g class="anim-float">
+              <rect x="224" y="112" width="72" height="36" fill="#FFFCF6" stroke="#3E3A39" stroke-width="3" />
+              <polygon points="212,112 260,88 308,112" fill="#F2A497" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round" />
+              <rect x="238" y="76" width="44" height="13" fill="#FFFCF6" stroke="#3E3A39" stroke-width="3" />
+              <polygon points="230,76 260,55 290,76" fill="#F2A497" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round" />
+              <circle cx="260" cy="48" r="6" fill="#F6D27A" stroke="#3E3A39" stroke-width="2.5" />
+            </g>
+            <g class="anim-glide">
+              <rect x="336" y="110" width="124" height="38" rx="14" fill="#F6D27A" stroke="#3E3A39" stroke-width="3" />
+              <rect x="348" y="118" width="24" height="13" rx="4" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2.5" />
+              <rect x="380" y="118" width="24" height="13" rx="4" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2.5" />
+              <rect x="412" y="118" width="24" height="13" rx="4" fill="#A8D3E6" stroke="#3E3A39" stroke-width="2.5" />
+              <circle cx="364" cy="151" r="8.5" fill="#FFFCF6" stroke="#3E3A39" stroke-width="3" />
+              <circle cx="432" cy="151" r="8.5" fill="#FFFCF6" stroke="#3E3A39" stroke-width="3" />
+            </g>
+            <circle cx="480" cy="42" r="11" fill="#F2A497" stroke="#3E3A39" stroke-width="3" class="anim-float" />
+            <circle cx="452" cy="70" r="6" fill="#A8D3E6" stroke="#3E3A39" stroke-width="2.5" />
+            <path d="M 16 155 Q 140 148 260 155 T 504 155" fill="none" stroke="#3E3A39" stroke-width="3" stroke-linecap="round" />
+          </svg>
+        `;
+      }
+      return `
+        <svg class="hero-svg" viewBox="0 0 520 175" role="img" aria-label="旅遊手帳飛機、行李箱與雲朵插圖">
+          <circle cx="110" cy="52" r="16" fill="#F2A497" stroke="#3E3A39" stroke-width="3" class="anim-float" />
+          <circle cx="415" cy="48" r="11" fill="#A8D3E6" stroke="#3E3A39" stroke-width="2.5" class="anim-sway" />
+          <g class="anim-glide">
+            <polygon points="155,78 265,68 312,40 306,68 332,78 306,88 312,114 265,90 155,90" fill="#FFFCF6" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round" />
+            <polygon points="215,72 252,36 268,70" fill="#F2A497" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round" />
+          </g>
+          <g class="anim-float">
+            <rect x="85" y="96" width="54" height="44" rx="10" fill="#A8D3E6" stroke="#3E3A39" stroke-width="3" />
+            <rect x="102" y="84" width="20" height="12" rx="4" fill="none" stroke="#3E3A39" stroke-width="3" />
+            <line x1="102" y1="96" x2="102" y2="140" stroke="#3E3A39" stroke-width="2.5" />
+            <line x1="122" y1="96" x2="122" y2="140" stroke="#3E3A39" stroke-width="2.5" />
+          </g>
+          <path d="M 24 146 Q 150 138 260 146 T 496 146" fill="none" stroke="#3E3A39" stroke-width="3" stroke-linecap="round" />
+        </svg>
+      `;
     }
 
     function getDaySvg(type) {
       if (type === "unagi") {
-    return `
-      <svg class="day-banner-svg anim-float" viewBox="0 0 92 72" aria-hidden="true">
-        <!-- 便當盒底座（漆器重箱） -->
-        <rect x="14" y="34" width="56" height="24" rx="5" fill="#3E3A39" stroke="#3E3A39" stroke-width="2.5" />
-        <rect x="18" y="39" width="48" height="14" rx="2" fill="#F2A497" stroke="#3E3A39" stroke-width="1.8" />
-        <!-- 便當盒上緣與白飯層 -->
-        <rect x="12" y="25" width="60" height="11" rx="4" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2.5" />
-        <!-- 三片蒲燒鰻魚排（焦糖醬色＋烤紋） -->
-        <rect x="17" y="21" width="15" height="9" rx="3" fill="#C96A3B" stroke="#3E3A39" stroke-width="2" />
-        <line x1="21" y1="23" x2="21" y2="28" stroke="#3E3A39" stroke-width="1.5" stroke-linecap="round" />
-        <line x1="27" y1="23" x2="27" y2="28" stroke="#3E3A39" stroke-width="1.5" stroke-linecap="round" />
-        <rect x="34" y="20" width="16" height="10" rx="3" fill="#D97A46" stroke="#3E3A39" stroke-width="2" />
-        <line x1="39" y1="22" x2="39" y2="28" stroke="#3E3A39" stroke-width="1.5" stroke-linecap="round" />
-        <line x1="45" y1="22" x2="45" y2="28" stroke="#3E3A39" stroke-width="1.5" stroke-linecap="round" />
-        <rect x="52" y="21" width="15" height="9" rx="3" fill="#C96A3B" stroke="#3E3A39" stroke-width="2" />
-        <line x1="56" y1="23" x2="56" y2="28" stroke="#3E3A39" stroke-width="1.5" stroke-linecap="round" />
-        <line x1="62" y1="23" x2="62" y2="28" stroke="#3E3A39" stroke-width="1.5" stroke-linecap="round" />
-        <!-- 山椒葉點綴 -->
-        <ellipse cx="42" cy="18" rx="4.5" ry="2.5" transform="rotate(-15 42 18)" fill="#A8D3E6" stroke="#3E3A39" stroke-width="1.6" />
-        <!-- 右側筷子 -->
-        <line x1="76" y1="14" x2="82" y2="58" stroke="#F6D27A" stroke-width="4" stroke-linecap="round" />
-        <line x1="76" y1="14" x2="82" y2="58" stroke="#3E3A39" stroke-width="1.8" stroke-linecap="round" />
-        <line x1="81" y1="14" x2="86" y2="58" stroke="#F6D27A" stroke-width="4" stroke-linecap="round" />
-        <line x1="81" y1="14" x2="86" y2="58" stroke="#3E3A39" stroke-width="1.8" stroke-linecap="round" />
-      </svg>
-    `;
-  }
+        return `
+          <svg class="day-banner-svg anim-float" viewBox="0 0 92 72" aria-hidden="true">
+            <rect x="14" y="34" width="56" height="24" rx="5" fill="#3E3A39" stroke="#3E3A39" stroke-width="2.5" />
+            <rect x="18" y="39" width="48" height="14" rx="2" fill="#F2A497" stroke="#3E3A39" stroke-width="1.8" />
+            <rect x="12" y="25" width="60" height="11" rx="4" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2.5" />
+            <rect x="17" y="21" width="15" height="9" rx="3" fill="#C96A3B" stroke="#3E3A39" stroke-width="2" />
+            <line x1="21" y1="23" x2="21" y2="28" stroke="#3E3A39" stroke-width="1.5" stroke-linecap="round" />
+            <line x1="27" y1="23" x2="27" y2="28" stroke="#3E3A39" stroke-width="1.5" stroke-linecap="round" />
+            <rect x="34" y="20" width="16" height="10" rx="3" fill="#D97A46" stroke="#3E3A39" stroke-width="2" />
+            <line x1="39" y1="22" x2="39" y2="28" stroke="#3E3A39" stroke-width="1.5" stroke-linecap="round" />
+            <line x1="45" y1="22" x2="45" y2="28" stroke="#3E3A39" stroke-width="1.5" stroke-linecap="round" />
+            <rect x="52" y="21" width="15" height="9" rx="3" fill="#C96A3B" stroke="#3E3A39" stroke-width="2" />
+            <line x1="56" y1="23" x2="56" y2="28" stroke="#3E3A39" stroke-width="1.5" stroke-linecap="round" />
+            <line x1="62" y1="23" x2="62" y2="28" stroke="#3E3A39" stroke-width="1.5" stroke-linecap="round" />
+            <ellipse cx="42" cy="18" rx="4.5" ry="2.5" transform="rotate(-15 42 18)" fill="#A8D3E6" stroke="#3E3A39" stroke-width="1.6" />
+            <line x1="76" y1="14" x2="82" y2="58" stroke="#F6D27A" stroke-width="4" stroke-linecap="round" />
+            <line x1="76" y1="14" x2="82" y2="58" stroke="#3E3A39" stroke-width="1.8" stroke-linecap="round" />
+            <line x1="81" y1="14" x2="86" y2="58" stroke="#F6D27A" stroke-width="4" stroke-linecap="round" />
+            <line x1="81" y1="14" x2="86" y2="58" stroke="#3E3A39" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        `;
+      }
       if (type === "inuyama") {
         return `
           <svg class="day-banner-svg anim-float" viewBox="0 0 92 72" aria-hidden="true">
@@ -1751,15 +2060,50 @@
       `;
     }
 
+    function renderTripSwitcher() {
+      const switcher = document.getElementById("tripSwitcher");
+      let html = `<span class="trip-switcher-label">🧳 My Trips：</span>`;
+      trips.forEach(t => {
+        html += `
+          <button type="button" class="trip-tab-btn ${t.id === activeTripId ? 'active' : ''}" onclick="switchTrip('${t.id}')">
+            ${t.tabLabel}
+          </button>
+        `;
+      });
+      switcher.innerHTML = html;
+    }
+
+    function renderHero() {
+      const trip = getActiveTrip();
+      const nightsCount = Math.max(0, trip.days.length - 1);
+      const daysSummary = trip.days.map(d => `D${d.dayNum}(${d.weekday.replace("週", "")})`).join(" · ");
+      document.title = `${trip.title} (${trip.dateRange})`;
+      document.getElementById("heroSection").innerHTML = `
+        <div class="hero-inner">
+          <div class="hero-svg-wrap">
+            ${getHeroSvg(trip.heroTheme)}
+          </div>
+          <div class="hero-badge">${trip.badge}</div>
+          <h1>${trip.title}</h1>
+          <div class="hero-meta">
+            <span>📅 ${trip.dateRange} · ${trip.days.length}天${nightsCount}夜</span>
+            <span>📍 ${trip.locations}</span>
+          </div>
+        </div>
+      `;
+    }
+
     function renderTabs() {
+      const trip = getActiveTrip();
+      const nightsCount = Math.max(0, trip.days.length - 1);
       const navTabs = document.getElementById("navTabs");
       let html = `
         <button class="tab-btn ${activeTab === 'overview' ? 'active' : ''}" onclick="switchTab('overview')">
           <span>總覽</span>
-          <small>7天6夜</small>
+          <small>${trip.days.length}天${nightsCount}夜</small>
         </button>
       `;
-      tripData.days.forEach(d => {
+      trip.days.forEach(d => {
         const shortWeekday = d.weekday.replace("週", "");
         html += `
           <button class="tab-btn ${activeTab === d.dayNum ? 'active' : ''}" onclick="switchTab(${d.dayNum})">
@@ -1771,6 +2115,17 @@
       navTabs.innerHTML = html;
     }
 
+    function switchTrip(tripId) {
+      activeTripId = tripId;
+      activeTab = "overview";
+      loadChecklistForActiveTrip();
+      renderTripSwitcher();
+      renderHero();
+      renderTabs();
+      renderContent();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
     function switchTab(tabId) {
       activeTab = tabId;
       renderTabs();
@@ -1779,16 +2134,19 @@
     }
 
     function renderOverview() {
-      const flightsHtml = tripData.flights.map(f => `
+      const trip = getActiveTrip();
+      const nightsCount = Math.max(0, trip.days.length - 1);
+
+      const flightsHtml = (trip.flights || []).map(f => `
         <li>
           <div><span class="tag-pill pink">${f.direction}</span> <strong>${f.flightNo}</strong></div>
           <div style="margin-top:4px;">${f.route}</div>
           <div style="font-size:0.84rem; color:var(--ink-muted);">⏱ ${f.duration}</div>
-          <span class="subtle-hint">※ ${f.note}</span>
+          ${f.note ? `<span class="subtle-hint">※ ${f.note}</span>` : ""}
         </li>
       `).join("");
 
-      const hotelsHtml = tripData.accommodations.map(h => `
+      const hotelsHtml = (trip.accommodations || []).map(h => `
         <li>
           <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
             <div>
@@ -1797,11 +2155,11 @@
             </div>
             <a href="${getMapUrl(h.mapQuery)}" target="_blank" rel="noopener noreferrer" class="map-btn">📍 地圖</a>
           </div>
-          <span class="subtle-hint">${h.note}</span>
+          ${h.note ? `<span class="subtle-hint">${h.note}</span>` : ""}
         </li>
       `).join("");
 
-      const busHtml = tripData.reservedBuses.map(b => `
+      const busHtml = (trip.reservedBuses || []).map(b => `
         <li>
           <div><span class="tag-pill blue">${b.day}</span> <span class="tag-pill pink">${b.status}</span></div>
           <div style="font-weight:700; margin-top:4px;">${b.route}</div>
@@ -1809,7 +2167,7 @@
         </li>
       `).join("");
 
-      const daysGridHtml = tripData.days.map(d => `
+      const daysGridHtml = trip.days.map(d => `
         <div class="day-mini-card" onclick="switchTab(${d.dayNum})">
           <div class="day-mini-header">
             <span class="day-mini-num">Day ${d.dayNum}</span>
@@ -1826,18 +2184,24 @@
 
         <h2 class="section-title">✈️ 航班、住宿與已預訂交通</h2>
         <div class="overview-grid">
-          <div class="info-card">
-            <h3>✈️ 航班資訊</h3>
-            <ul class="info-list">${flightsHtml}</ul>
-          </div>
-          <div class="info-card">
-            <h3>🏨 住宿安排 (共 6 晚)</h3>
-            <ul class="info-list">${hotelsHtml}</ul>
-          </div>
-          <div class="info-card">
-            <h3>🚌 已預訂高速巴士</h3>
-            <ul class="info-list">${busHtml}</ul>
-          </div>
+          ${flightsHtml ? `
+            <div class="info-card">
+              <h3>✈️ 航班資訊</h3>
+              <ul class="info-list">${flightsHtml}</ul>
+            </div>
+          ` : ""}
+          ${hotelsHtml ? `
+            <div class="info-card">
+              <h3>🏨 住宿安排 (共 ${nightsCount} 晚)</h3>
+              <ul class="info-list">${hotelsHtml}</ul>
+            </div>
+          ` : ""}
+          ${busHtml ? `
+            <div class="info-card">
+              <h3>🚌 已預訂交通</h3>
+              <ul class="info-list">${busHtml}</ul>
+            </div>
+          ` : ""}
         </div>
 
         ${renderChecklistSection()}
@@ -1845,7 +2209,8 @@
     }
 
     function renderDayDetail(dayNum) {
-      const day = tripData.days.find(d => d.dayNum === dayNum);
+      const trip = getActiveTrip();
+      const day = trip.days.find(d => d.dayNum === dayNum);
       if (!day) return "";
 
       const timelineHtml = day.stops.map((stop, idx) => {
@@ -1910,11 +2275,12 @@
         `;
       }).join("");
 
+      const totalDays = trip.days.length;
       const prevBtn = dayNum > 1
         ? `<button onclick="switchTab(${dayNum - 1})">← 前一天 (Day ${dayNum - 1})</button>`
         : `<button onclick="switchTab('overview')">← 返回總覽</button>`;
 
-      const nextBtn = dayNum < 7
+      const nextBtn = dayNum < totalDays
         ? `<button onclick="switchTab(${dayNum + 1})">下一天 (Day ${dayNum + 1}) →</button>`
         : `<button onclick="switchTab('overview')">返回總覽</button>`;
 
@@ -1964,7 +2330,7 @@
           <div class="checklist-header">
             <div>
               <h2 class="section-title" style="margin-bottom:4px;">✅ 行前準備 / 必帶物品清單</h2>
-              <span style="display:block; font-size:0.84rem; color:var(--ink-muted);">勾選狀態會自動儲存於瀏覽器中（已完成 ${done} / ${total} 項 · ${percent}%）</span>
+              <span style="display:block; font-size:0.84rem; color:var(--ink-muted);">此行程獨立儲存於瀏覽器中（已完成 ${done} / ${total} 項 · ${percent}%）</span>
             </div>
             <button class="btn-ghost" onclick="resetChecklist()">重置預設清單</button>
           </div>
@@ -2009,8 +2375,9 @@
     }
 
     function resetChecklist() {
-      if (confirm("確定要重置為預設的必帶物品清單嗎？")) {
-        checklist = JSON.parse(JSON.stringify(defaultChecklist));
+      if (confirm("確定要重置此趟旅遊的必帶物品清單嗎？")) {
+        const trip = getActiveTrip();
+        checklist = JSON.parse(JSON.stringify(trip.defaultChecklist || []));
         saveChecklist();
         renderContent();
       }
@@ -2049,6 +2416,9 @@
     const systemReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     applyMotionState(savedMotion !== null ? savedMotion : systemReduced);
 
+    loadChecklistForActiveTrip();
+    renderTripSwitcher();
+    renderHero();
     renderTabs();
     renderContent();
   </script>
