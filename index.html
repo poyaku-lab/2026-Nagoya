@@ -900,7 +900,7 @@
             nights: "Day 1 - 2 (12/23 - 12/25，共 2 晚)",
             name: SANCO_MAIN_NAME,
             mapQuery: SANCO_MAIN_QUERY,
-            note: "位於名古屋車站新幹線口附近，方便往返機場與名鐵巴士中心。"
+            note: "位於名古屋車站附近，方便往返機場與名鐵巴士中心。"
           },
           {
             nights: "Day 3 (12/25 - 12/26，共 1 晚)",
@@ -924,7 +924,7 @@
         reservedBuses: [
           { day: "Day 3 (12/25)", route: "名鐵巴士中心 → 白川鄉", time: "07:50 - 10:32 (2小時42分鐘)", status: "巴士已預訂" },
           { day: "Day 3 (12/25)", route: "白川鄉 → 高山濃飛巴士中心", time: "16:35 - 17:25 (50分鐘)", status: "巴士已預訂" },
-          { day: "Day 5 (12/27)", route: "高山濃飛巴士中心 → 名古屋車站", time: "17:00 - 19:35 (2小時38分鐘)", status: "巴士已預約" }
+          { day: "Day 5 (12/27)", route: "高山濃飛巴士中心 → 名古屋車站", time: "17:00 - 19:35 (2小時35分鐘)", status: "巴士已預約" }
         ],
         defaultChecklist: [
           { id: "c1", category: "1. 證件與票券", text: "護照", checked: false },
@@ -1739,7 +1739,7 @@
               }
             ]
           },
-          {
+              {
             dayNum: 3,
             date: "2027/04/08",
             weekday: "週四",
@@ -2106,9 +2106,18 @@
       renderTabs();
       renderContent();
 
-      // 切換日期後，將日期導覽列移至畫面頂端，Banner 自動捲出畫面
+      // 切換到某一天時，直接定位至該天第一個行程；總覽則定位至日期導覽列
       requestAnimationFrame(() => {
         const navWrapper = document.querySelector(".nav-wrapper");
+        if (typeof tabId === "number") {
+          const firstStop = document.getElementById("first-stop-card");
+          if (firstStop) {
+            const navHeight = navWrapper ? navWrapper.offsetHeight : 0;
+            const targetTop = firstStop.getBoundingClientRect().top + window.scrollY - navHeight - 12;
+            window.scrollTo({ top: Math.max(0, targetTop), behavior: "smooth" });
+            return;
+          }
+        }
         if (navWrapper) {
           const targetTop = navWrapper.getBoundingClientRect().top + window.scrollY;
           window.scrollTo({ top: targetTop, behavior: "smooth" });
@@ -2238,7 +2247,7 @@
         }
 
         return `
-          <div class="stop-card">
+          <div class="stop-card" ${idx === 0 ? 'id="first-stop-card"' : ""}>
             <div class="stop-top">
               <div class="stop-time-group">
                 <span class="stop-time">${stop.time}</span>
