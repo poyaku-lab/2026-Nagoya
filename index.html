@@ -1929,7 +1929,7 @@
 
       if (theme === "sakura_boat") {
         return `
-          <svg class="hero-svg" viewBox="0 0 520 190" role="img" aria-label="櫻花、小船與海鷗繪本插圖">
+          <svg class="hero-svg" viewBox="0 0 520 190" role="img" aria-label="櫻花、遊艇與海鷗繪本插圖">
             <!-- 櫻花樹枝與花朵（左上至中上） -->
             <g class="anim-sway">
               <path d="M 28 34 Q 86 46 146 76 M 88 47 Q 108 32 132 28 M 114 60 Q 134 56 154 48"
@@ -1982,19 +1982,36 @@
                     fill="none" stroke="#3E3A39" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
             </g>
 
-            <!-- 船 -->
+            <!-- 遊艇（流線船身＋駕駛艙＋甲板色帶） -->
             <g class="anim-glide">
-              <!-- 船帆 -->
-              <polygon points="274,64 274,122 316,122" fill="#FFFCF6" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round" />
-              <polygon points="268,78 268,122 240,122" fill="#A8D3E6" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round" />
-              <!-- 桅桿與小旗 -->
-              <line x1="271" y1="54" x2="271" y2="124" stroke="#3E3A39" stroke-width="3" stroke-linecap="round" />
-              <polygon points="271,54 287,59 271,65" fill="#F2A497" stroke="#3E3A39" stroke-width="2.2" stroke-linejoin="round" />
-              <!-- 船身 -->
-              <path d="M 222 124 L 336 124 L 320 146 L 238 146 Z" fill="#F6D27A" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round" />
-              <circle cx="256" cy="135" r="3.5" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2" />
-              <circle cx="276" cy="135" r="3.5" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2" />
-              <circle cx="296" cy="135" r="3.5" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2" />
+              <!-- 小煙囪與遮陽棚 -->
+              <rect x="278" y="84" width="8" height="10" rx="2" fill="#F2A497" stroke="#3E3A39" stroke-width="2.2" />
+              <path d="M 254 96 L 304 96" stroke="#3E3A39" stroke-width="3" stroke-linecap="round" />
+              <line x1="262" y1="96" x2="262" y2="106" stroke="#3E3A39" stroke-width="2.2" />
+              <line x1="296" y1="96" x2="296" y2="106" stroke="#3E3A39" stroke-width="2.2" />
+
+              <!-- 遊艇上層船艙 -->
+              <path d="M 244 122 L 254 106 L 304 106 L 316 122 Z"
+                    fill="#FFFCF6" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round" />
+              <!-- 駕駛艙窗戶 -->
+              <polygon points="292,110 303,110 309,118 292,118"
+                       fill="#A8D3E6" stroke="#3E3A39" stroke-width="2" stroke-linejoin="round" />
+              <rect x="274" y="110" width="13" height="8" rx="2"
+                    fill="#A8D3E6" stroke="#3E3A39" stroke-width="2" />
+              <rect x="256" y="110" width="13" height="8" rx="2"
+                    fill="#A8D3E6" stroke="#3E3A39" stroke-width="2" />
+
+              <!-- 遊艇主船身（右邊微翹流線船頭） -->
+              <path d="M 216 122 L 348 122 Q 340 142 324 146 L 234 146 Q 222 140 216 122 Z"
+                    fill="#FFFCF6" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round" />
+              <!-- 船身暖黃/珊瑚粉腰線 -->
+              <path d="M 220 132 L 342 132 L 336 138 L 225 138 Z"
+                    fill="#F6D27A" stroke="#3E3A39" stroke-width="2" stroke-linejoin="round" />
+              <!-- 船舷圓窗 -->
+              <circle cx="248" cy="127" r="3" fill="#A8D3E6" stroke="#3E3A39" stroke-width="1.8" />
+              <circle cx="268" cy="127" r="3" fill="#A8D3E6" stroke="#3E3A39" stroke-width="1.8" />
+              <circle cx="288" cy="127" r="3" fill="#A8D3E6" stroke="#3E3A39" stroke-width="1.8" />
+              <circle cx="308" cy="127" r="3" fill="#A8D3E6" stroke="#3E3A39" stroke-width="1.8" />
             </g>
 
             <!-- 海浪線 -->
@@ -2005,7 +2022,7 @@
           </svg>
         `;
       }
-
+  
       return `
         <svg class="hero-svg" viewBox="0 0 520 175" role="img" aria-label="旅遊手帳飛機、行李箱與雲朵插圖">
           <circle cx="110" cy="52" r="16" fill="#F2A497" stroke="#3E3A39" stroke-width="3" class="anim-float" />
